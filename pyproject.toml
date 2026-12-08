@@ -7,6 +7,7 @@ name = "ardour-drum-mcp"
 version = "0.1.0"
 description = "Local MCP server that generates MIDI drum parts for Ardour"
 license = "MIT"
+readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["mcp>=2.3,<3", "mido>=1.3"]
 

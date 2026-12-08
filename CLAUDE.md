@@ -26,3 +26,7 @@ Local MCP server (Python, `mcp` 2.x `MCPServer` + `mido`) that generates MIDI dr
 ## Black metal (test genre)
 - Don't mirror guitar note onsets (tremolo picking is constant 16ths/32nds). Use tempo, time signature, section boundaries, riff density, and chord-change timing instead
 - Styles: blast beats (traditional, hammer, bomb, skank, gravity), d-beat, polka, double-bass runs, fills, crashes on section changes
+
+## Repo conventions
+- Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`…): release-please builds CHANGELOG.md and releases from them. Don't edit CHANGELOG.md or version numbers by hand
+- Renovate handles dependency updates; CI (pytest, Python 3.11-3.13) must pass

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":dependencyDashboard",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "schedule": [
+    "before 6am on monday"
+  ],
+  "rangeStrategy": "bump",
+  "ignorePaths": [
+    ".release-please-manifest.json"
+  ],
+  "packageRules": [
+    {
+      "description": "Runtime dependency bumps are fix(deps) so release-please ships them; dev/CI bumps stay chore(deps)",
+      "matchDepTypes": [
+        "project.dependencies"
+      ],
+      "semanticCommitType": "fix"
+    },
+    {
+      "description": "Minor/patch updates merge themselves once CI passes",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Major updates always wait for a human",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "One PR for all GitHub Actions updates",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "GitHub Actions"
+    }
+  ]
+}
