@@ -1,0 +1,12 @@
+id: waltz_half_time_34
+style: half_time
+kind: groove
+bpm: 60-120
+steps_per_beat: 4
+time_sig: 3/4
+bars: 1
+tags: half_time, slow, doom, waltz, crash, 3/4
+description: Slow 3/4 waltz feel - kick on 1, snare on 3, crash on every beat
+K: x...|....|....
+S: ....|....|X...
+C: X...|x...|x...

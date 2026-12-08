@@ -1,0 +1,12 @@
+id: half_time
+style: half_time
+kind: groove
+bpm: 60-110
+steps_per_beat: 4
+time_sig: 4/4
+bars: 1
+tags: half_time, slow, doom, crash
+description: Slow half-time - kick on 1 and the & of 2, snare on 3, crash on every beat
+K: x...|..x.|....|....
+S: ....|....|X...|....
+C: X...|x...|x...|x...

@@ -1,0 +1,191 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"markers\":[{\"name\":\"start\",\"label\":\"start\",\"source\":\"session_range_boundary\",\"boundary\":\"start\",\"sortIndex\":0,\"isSynthetic\":true,\"locationId\":\"612\",\"locationName\":\"session\",\"locationStartSample\":0,\"locationEndSample\":9969230,\"locationStartBbt\":{\"bars\":1,\"beats\":1,\"ticks\":0,\"text\":\"1|1|0\"},\"locationEndBbt\":{\"bars\":133,\"beats\":1,\"ticks\":0,\"text\":\"133|1|0\"},\"distanceFromLocationStartSamples\":0,\"startSample\":0,\"endSample\":0,\"bbt\":{\"bars\":1,\"beats\":1,\"ticks\":0,\"text\":\"1|1|0\"},\"endBbt\":{\"bars\":1,\"beats\":1,\"ticks\":0,\"text\":\"1|1|0\"},\"lengthSamples\":0,\"isHidden\":false,\"isRange\":true,\"flagBits\":64,\"isMark\":false,\"isCue\":false,\"isCD\":false,\"isXrun\":false,\"isSection\":false,\"isScene\":false,\"isRangeMarker\":false,\"isSessionRange\":true,\"isAutoLoop\":false,\"isAutoPunch\":false,\"isClockOrigin\":false,\"isSkip\":false,\"types\":[\"session_range\"],\"cueId\":null},{\"name\":\"Loop\",\"label\":\"Loop\",\"source\":\"location\",\"boundary\":\"range\",\"sortIndex\":1,\"isSynthetic\":false,\"locationId\":\"15494\",\"locationName\":\"Loop\",\"locationStartSample\":2716416,\"locationEndSample\":3743456,\"locationStartBbt\":{\"bars\":38,\"beats\":3,\"ticks\":1751,\"text\":\"38|3|1751\"},\"locationEndBbt\":{\"bars\":52,\"beats\":4,\"ticks\":1862,\"text\":\"52|4|1862\"},\"distanceFromLocationStartSamples\":0,\"startSample\":2716416,\"endSample\":3743456,\"bbt\":{\"bars\":38,\"beats\":3,\"ticks\":1751,\"text\":\"38|3|1751\"},\"endBbt\":{\"bars\":52,\"beats\":4,\"ticks\":1862,\"text\":\"52|4|1862\"},\"lengthSamples\":1027040,\"isHidden\":false,\"isRange\":true,\"flagBits\":4,\"isMark\":false,\"isCue\":false,\"isCD\":false,\"isXrun\":false,\"isSection\":false,\"isScene\":false,\"isRangeMarker\":false,\"isSessionRange\":false,\"isAutoLoop\":true,\"isAutoPunch\":false,\"isClockOrigin\":false,\"isSkip\":false,\"types\":[\"auto_loop\"],\"cueId\":null},{\"name\":\"end\",\"label\":\"end\",\"source\":\"session_range_boundary\",\"boundary\":\"end\",\"sortIndex\":2,\"isSynthetic\":true,\"locationId\":\"612\",\"locationName\":\"session\",\"locationStartSample\":0,\"locationEndSample\":9969230,\"locationStartBbt\":{\"bars\":1,\"beats\":1,\"ticks\":0,\"text\":\"1|1|0\"},\"locationEndBbt\":{\"bars\":133,\"beats\":1,\"ticks\":0,\"text\":\"133|1|0\"},\"distanceFromLocationStartSamples\":9969230,\"startSample\":9969230,\"endSample\":9969230,\"bbt\":{\"bars\":133,\"beats\":1,\"ticks\":0,\"text\":\"133|1|0\"},\"endBbt\":{\"bars\":133,\"beats\":1,\"ticks\":0,\"text\":\"133|1|0\"},\"lengthSamples\":0,\"isHidden\":false,\"isRange\":true,\"flagBits\":64,\"isMark\":false,\"isCue\":false,\"isCD\":false,\"isXrun\":false,\"isSection\":false,\"isScene\":false,\"isRangeMarker\":false,\"isSessionRange\":true,\"isAutoLoop\":false,\"isAutoPunch\":false,\"isClockOrigin\":false,\"isSkip\":false,\"types\":[\"session_range\"],\"cueId\":null}]}"
+    }
+  ],
+  "structuredContent": {
+    "markers": [
+      {
+        "name": "start",
+        "label": "start",
+        "source": "session_range_boundary",
+        "boundary": "start",
+        "sortIndex": 0,
+        "isSynthetic": true,
+        "locationId": "612",
+        "locationName": "session",
+        "locationStartSample": 0,
+        "locationEndSample": 9969230,
+        "locationStartBbt": {
+          "bars": 1,
+          "beats": 1,
+          "ticks": 0,
+          "text": "1|1|0"
+        },
+        "locationEndBbt": {
+          "bars": 133,
+          "beats": 1,
+          "ticks": 0,
+          "text": "133|1|0"
+        },
+        "distanceFromLocationStartSamples": 0,
+        "startSample": 0,
+        "endSample": 0,
+        "bbt": {
+          "bars": 1,
+          "beats": 1,
+          "ticks": 0,
+          "text": "1|1|0"
+        },
+        "endBbt": {
+          "bars": 1,
+          "beats": 1,
+          "ticks": 0,
+          "text": "1|1|0"
+        },
+        "lengthSamples": 0,
+        "isHidden": false,
+        "isRange": true,
+        "flagBits": 64,
+        "isMark": false,
+        "isCue": false,
+        "isCD": false,
+        "isXrun": false,
+        "isSection": false,
+        "isScene": false,
+        "isRangeMarker": false,
+        "isSessionRange": true,
+        "isAutoLoop": false,
+        "isAutoPunch": false,
+        "isClockOrigin": false,
+        "isSkip": false,
+        "types": [
+          "session_range"
+        ],
+        "cueId": null
+      },
+      {
+        "name": "Loop",
+        "label": "Loop",
+        "source": "location",
+        "boundary": "range",
+        "sortIndex": 1,
+        "isSynthetic": false,
+        "locationId": "15494",
+        "locationName": "Loop",
+        "locationStartSample": 2716416,
+        "locationEndSample": 3743456,
+        "locationStartBbt": {
+          "bars": 38,
+          "beats": 3,
+          "ticks": 1751,
+          "text": "38|3|1751"
+        },
+        "locationEndBbt": {
+          "bars": 52,
+          "beats": 4,
+          "ticks": 1862,
+          "text": "52|4|1862"
+        },
+        "distanceFromLocationStartSamples": 0,
+        "startSample": 2716416,
+        "endSample": 3743456,
+        "bbt": {
+          "bars": 38,
+          "beats": 3,
+          "ticks": 1751,
+          "text": "38|3|1751"
+        },
+        "endBbt": {
+          "bars": 52,
+          "beats": 4,
+          "ticks": 1862,
+          "text": "52|4|1862"
+        },
+        "lengthSamples": 1027040,
+        "isHidden": false,
+        "isRange": true,
+        "flagBits": 4,
+        "isMark": false,
+        "isCue": false,
+        "isCD": false,
+        "isXrun": false,
+        "isSection": false,
+        "isScene": false,
+        "isRangeMarker": false,
+        "isSessionRange": false,
+        "isAutoLoop": true,
+        "isAutoPunch": false,
+        "isClockOrigin": false,
+        "isSkip": false,
+        "types": [
+          "auto_loop"
+        ],
+        "cueId": null
+      },
+      {
+        "name": "end",
+        "label": "end",
+        "source": "session_range_boundary",
+        "boundary": "end",
+        "sortIndex": 2,
+        "isSynthetic": true,
+        "locationId": "612",
+        "locationName": "session",
+        "locationStartSample": 0,
+        "locationEndSample": 9969230,
+        "locationStartBbt": {
+          "bars": 1,
+          "beats": 1,
+          "ticks": 0,
+          "text": "1|1|0"
+        },
+        "locationEndBbt": {
+          "bars": 133,
+          "beats": 1,
+          "ticks": 0,
+          "text": "133|1|0"
+        },
+        "distanceFromLocationStartSamples": 9969230,
+        "startSample": 9969230,
+        "endSample": 9969230,
+        "bbt": {
+          "bars": 133,
+          "beats": 1,
+          "ticks": 0,
+          "text": "133|1|0"
+        },
+        "endBbt": {
+          "bars": 133,
+          "beats": 1,
+          "ticks": 0,
+          "text": "133|1|0"
+        },
+        "lengthSamples": 0,
+        "isHidden": false,
+        "isRange": true,
+        "flagBits": 64,
+        "isMark": false,
+        "isCue": false,
+        "isCD": false,
+        "isXrun": false,
+        "isSection": false,
+        "isScene": false,
+        "isRangeMarker": false,
+        "isSessionRange": true,
+        "isAutoLoop": false,
+        "isAutoPunch": false,
+        "isClockOrigin": false,
+        "isSkip": false,
+        "types": [
+          "session_range"
+        ],
+        "cueId": null
+      }
+    ]
+  },
+  "isError": false,
+  "resultType": "complete"
+}

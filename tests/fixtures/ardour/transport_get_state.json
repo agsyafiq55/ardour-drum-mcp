@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"rolling\":false,\"speed\":0,\"sample\":972128,\"state\":\"stopped\"}"
+    }
+  ],
+  "structuredContent": {
+    "rolling": false,
+    "speed": 0,
+    "sample": 972128,
+    "state": "stopped"
+  },
+  "isError": false,
+  "resultType": "complete"
+}

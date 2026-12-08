@@ -1,0 +1,21 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"sessionName\":\"Test Song\",\"sampleRate\":48000,\"tempoBpm\":120,\"transport\":{\"rolling\":false,\"speed\":0,\"sample\":972128,\"state\":\"stopped\"}}"
+    }
+  ],
+  "structuredContent": {
+    "sessionName": "Test Song",
+    "sampleRate": 48000,
+    "tempoBpm": 120,
+    "transport": {
+      "rolling": false,
+      "speed": 0,
+      "sample": 972128,
+      "state": "stopped"
+    }
+  },
+  "isError": false,
+  "resultType": "complete"
+}

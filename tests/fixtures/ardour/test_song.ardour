@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written test session: bars 1-21 3/4 @120, 22-104 4/4 @160, 105+ 4/4 @130. -->
+<Session version="7003" name="Test Song" sample-rate="48000">
+  <Config/>
+  <Routes/>
+  <TempoMap superclocks-per-second="282240000">
+    <Tempos>
+      <Tempo npm="120" enpm="120" note-type="4" type="Constant" locked-to-meter="0" continuing="0" active="1" sclock="0" quarters="0:0" bbt="1|1|0" omega="0"/>
+      <Tempo npm="160" enpm="160" note-type="4" type="Constant" locked-to-meter="0" continuing="0" active="1" sclock="8890560000" quarters="63:0" bbt="22|1|0" omega="0"/>
+      <Tempo npm="130.00000038383408" enpm="130.00000038383408" note-type="4" type="Constant" locked-to-meter="0" continuing="0" active="1" sclock="44029440000" quarters="395:0" bbt="105|1|0" omega="0"/>
+    </Tempos>
+    <Meters>
+      <Meter note-value="4" divisions-per-bar="3" sclock="0" quarters="0:0" bbt="1|1|0"/>
+      <Meter note-value="4" divisions-per-bar="4" sclock="8890560000" quarters="63:0" bbt="22|1|0"/>
+    </Meters>
+    <MusicTimes/>
+  </TempoMap>
+  <ControlProtocols/>
+</Session>

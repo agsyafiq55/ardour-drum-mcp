@@ -1,0 +1,12 @@
+id: polka
+style: polka
+kind: groove
+bpm: 160-220
+steps_per_beat: 4
+time_sig: 4/4
+bars: 1
+tags: polka, oompa, hihat, fast
+description: Kick on every beat, snare on every off-8th, hihat 8ths
+K: x...|x...|x...|x...
+S: ..x.|..x.|..x.|..x.
+H: x.x.|x.x.|x.x.|x.x.

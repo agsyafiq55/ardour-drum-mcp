@@ -1,0 +1,12 @@
+id: bomb_blast_34
+style: bomb_blast
+kind: groove
+bpm: 160-230
+steps_per_beat: 4
+time_sig: 3/4
+bars: 1
+tags: blast, fast, double_bass, crash, 3/4
+description: 3/4 bomb blast - constant 16th kicks under snare and crash together on every 8th
+K: xxxx|xxxx|xxxx
+S: x.x.|x.x.|x.x.
+C: x.x.|x.x.|x.x.

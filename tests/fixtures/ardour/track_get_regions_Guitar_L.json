@@ -1,0 +1,91 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"id\":\"7961\",\"name\":\"Guitar L\",\"type\":\"audio_track\",\"playlistId\":\"8024\",\"includeHidden\":false,\"regions\":[{\"regionId\":\"12188\",\"name\":\"Guitar L.7\",\"type\":\"audio\",\"startSample\":1800000,\"endSample\":6048000,\"lengthSamples\":4248000,\"startBbt\":{\"bars\":26,\"beats\":1,\"ticks\":0,\"text\":\"26|1|0\"},\"endBbt\":{\"bars\":85,\"beats\":1,\"ticks\":0,\"text\":\"85|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"12154\",\"name\":\"Guitar L.6\",\"type\":\"audio\",\"startSample\":6120000,\"endSample\":7488000,\"lengthSamples\":1368000,\"startBbt\":{\"bars\":86,\"beats\":1,\"ticks\":0,\"text\":\"86|1|0\"},\"endBbt\":{\"bars\":105,\"beats\":1,\"ticks\":0,\"text\":\"105|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"11028\",\"name\":\"Guitar L.4\",\"type\":\"audio\",\"startSample\":7488046,\"endSample\":9969219,\"lengthSamples\":2481173,\"startBbt\":{\"bars\":105,\"beats\":1,\"ticks\":4,\"text\":\"105|1|4\"},\"endBbt\":{\"bars\":132,\"beats\":4,\"ticks\":1919,\"text\":\"132|4|1919\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false}]}"
+    }
+  ],
+  "structuredContent": {
+    "id": "7961",
+    "name": "Guitar L",
+    "type": "audio_track",
+    "playlistId": "8024",
+    "includeHidden": false,
+    "regions": [
+      {
+        "regionId": "12188",
+        "name": "Guitar L.7",
+        "type": "audio",
+        "startSample": 1800000,
+        "endSample": 6048000,
+        "lengthSamples": 4248000,
+        "startBbt": {
+          "bars": 26,
+          "beats": 1,
+          "ticks": 0,
+          "text": "26|1|0"
+        },
+        "endBbt": {
+          "bars": 85,
+          "beats": 1,
+          "ticks": 0,
+          "text": "85|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "12154",
+        "name": "Guitar L.6",
+        "type": "audio",
+        "startSample": 6120000,
+        "endSample": 7488000,
+        "lengthSamples": 1368000,
+        "startBbt": {
+          "bars": 86,
+          "beats": 1,
+          "ticks": 0,
+          "text": "86|1|0"
+        },
+        "endBbt": {
+          "bars": 105,
+          "beats": 1,
+          "ticks": 0,
+          "text": "105|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "11028",
+        "name": "Guitar L.4",
+        "type": "audio",
+        "startSample": 7488046,
+        "endSample": 9969219,
+        "lengthSamples": 2481173,
+        "startBbt": {
+          "bars": 105,
+          "beats": 1,
+          "ticks": 4,
+          "text": "105|1|4"
+        },
+        "endBbt": {
+          "bars": 132,
+          "beats": 4,
+          "ticks": 1919,
+          "text": "132|4|1919"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      }
+    ]
+  },
+  "isError": false,
+  "resultType": "complete"
+}

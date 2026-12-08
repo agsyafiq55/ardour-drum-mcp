@@ -1,0 +1,14 @@
+id: fill_blast_half
+style: fill
+kind: fill
+bpm: 160-240
+steps_per_beat: 4
+time_sig: 4/4
+bars: 1
+tags: fill, blast, snare, toms, half_bar
+description: Two beats of ride trad blast, then snare 16ths into mid and floor toms
+K: x.x.|x.x.|x...|x...
+S: .x.x|.x.x|xxxx|....
+R: x.x.|x.x.|....|....
+T2: ....|....|....|xx..
+F1: ....|....|....|..XX

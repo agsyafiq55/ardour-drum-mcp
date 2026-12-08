@@ -1,0 +1,12 @@
+id: gravity_blast_2bar
+style: gravity_blast
+kind: groove
+bpm: 120-200
+steps_per_beat: 8
+time_sig: 4/4
+bars: 2
+tags: blast, very_fast, roll, 32nds, two_bar, variation
+description: 32nd snare roll, kick and crash on 1 and 3 in bar 1, then on every beat in bar 2
+K: x.......|........|x.......|........|x.......|x.......|x.......|x.......
+S: xxxxxxxx|xxxxxxxx|xxxxxxxx|xxxxxxxx|xxxxxxxx|xxxxxxxx|xxxxxxxx|xxxxxxxx
+C: X.......|........|X.......|........|X.......|x.......|X.......|x.......

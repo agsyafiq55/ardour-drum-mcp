@@ -1,0 +1,18 @@
+# General MIDI drum map (channel 10). Works with most GM-compatible drum plugins.
+name = "gm"
+
+[notes]
+K = [36]
+S = [38]
+H = [42]
+O = [46]
+P = [44]
+R = [51]
+B = [53]
+C = [49]
+C2 = [57]
+X = [52]
+T1 = [48]
+T2 = [45]
+F1 = [43]
+F2 = [41]

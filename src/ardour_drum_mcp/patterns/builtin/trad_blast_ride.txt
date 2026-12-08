@@ -1,0 +1,12 @@
+id: trad_blast_ride
+style: traditional_blast
+kind: groove
+bpm: 160-240
+steps_per_beat: 4
+time_sig: 4/4
+bars: 1
+tags: blast, fast, ride
+description: Kick and snare alternate on 16ths (kick on the beat), ride on every kick
+K: x.x.|x.x.|x.x.|x.x.
+S: .x.x|.x.x|.x.x|.x.x
+R: x.x.|x.x.|x.x.|x.x.

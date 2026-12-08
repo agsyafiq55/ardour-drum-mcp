@@ -1,0 +1,14 @@
+id: trad_blast_2bar_turn
+style: traditional_blast
+kind: groove
+bpm: 160-240
+steps_per_beat: 4
+time_sig: 4/4
+bars: 2
+tags: blast, fast, ride, two_bar, variation
+# Bar 2 swaps the ride for a china on beats 3-4 and doubles the last beat into a snare flurry.
+description: Ride trad blast for a bar, then china on the back half of bar 2 and a snare flurry turnaround
+K: x.x.|x.x.|x.x.|x.x.|x.x.|x.x.|x.x.|x...
+S: .x.x|.x.x|.x.x|.x.x|.x.x|.x.x|.x.x|.xxX
+R: x.x.|x.x.|x.x.|x.x.|x.x.|x.x.|....|....
+X: ....|....|....|....|....|....|x.x.|x...

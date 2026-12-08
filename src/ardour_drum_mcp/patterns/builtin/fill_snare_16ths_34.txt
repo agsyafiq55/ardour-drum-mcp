@@ -1,0 +1,11 @@
+id: fill_snare_16ths_34
+style: fill
+kind: fill
+bpm: 100-240
+steps_per_beat: 4
+time_sig: 3/4
+bars: 1
+tags: fill, snare, 16ths, 3/4
+description: 3/4 snare 16ths over quarter kicks, accenting the last beat
+K: x...|x...|x...
+S: xxxx|xxxx|XXXX

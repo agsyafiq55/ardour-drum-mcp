@@ -1,0 +1,12 @@
+id: hammer_blast_34
+style: hammer_blast
+kind: groove
+bpm: 180-260
+steps_per_beat: 4
+time_sig: 3/4
+bars: 1
+tags: blast, fast, unison, crash, 3/4
+description: 3/4 hammer blast - kick, snare and crash together on every 8th
+K: x.x.|x.x.|x.x.
+S: x.x.|x.x.|x.x.
+C: X.x.|X.x.|X.x.

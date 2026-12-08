@@ -1,0 +1,13 @@
+id: d_beat_2bar_ride
+style: d_beat
+kind: groove
+bpm: 140-200
+steps_per_beat: 4
+time_sig: 4/4
+bars: 2
+tags: d_beat, punk, ride, two_bar, variation
+description: D-beat on the ride; bar 2 adds kicks on the & of 3 and & of 4 and a bell accent to push into the next phrase
+K: x...|..x.|x...|....|x...|..x.|x.x.|..x.
+S: ....|x...|....|x...|....|x...|....|x...
+R: x.x.|x.x.|x.x.|x.x.|x.x.|x.x.|x.x.|x...
+B: ....|....|....|....|....|....|....|..X.

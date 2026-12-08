@@ -1,0 +1,12 @@
+id: skank_beat_34
+style: skank_beat
+kind: groove
+bpm: 140-200
+steps_per_beat: 4
+time_sig: 3/4
+bars: 1
+tags: skank, mid_fast, ride, 3/4
+description: 3/4 skank beat - kick on the beat, snare and ride together on every off-8th
+K: x...|x...|x...
+S: ..x.|..x.|..x.
+R: ..x.|..x.|..x.

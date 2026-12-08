@@ -1,0 +1,12 @@
+id: trad_blast_crash
+style: traditional_blast
+kind: groove
+bpm: 160-240
+steps_per_beat: 4
+time_sig: 4/4
+bars: 1
+tags: blast, fast, crash, wall
+description: Kick and snare alternate on 16ths, crash on every kick (8ths) with an accent on each beat
+K: x.x.|x.x.|x.x.|x.x.
+S: .x.x|.x.x|.x.x|.x.x
+C: X.x.|X.x.|X.x.|X.x.

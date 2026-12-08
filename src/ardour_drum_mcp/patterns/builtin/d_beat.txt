@@ -1,0 +1,12 @@
+id: d_beat
+style: d_beat
+kind: groove
+bpm: 140-200
+steps_per_beat: 4
+time_sig: 4/4
+bars: 1
+tags: d_beat, punk, hihat, mid_fast
+description: Classic d-beat - kick on 1, the & of 2 and 3, snare on 2 and 4, hihat 8ths
+K: x...|..x.|x...|....
+S: ....|x...|....|x...
+H: x.x.|x.x.|x.x.|x.x.

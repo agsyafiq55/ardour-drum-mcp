@@ -1,0 +1,214 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"tracks\":[{\"id\":\"79\",\"name\":\"Master\",\"type\":\"bus\",\"trackNumber\":0,\"presentationOrder\":0,\"hidden\":false},{\"id\":\"7791\",\"name\":\"Vocals\",\"type\":\"audio_track\",\"trackNumber\":1,\"presentationOrder\":1,\"hidden\":false},{\"id\":\"13925\",\"name\":\"Vocals 2\",\"type\":\"audio_track\",\"trackNumber\":2,\"presentationOrder\":2,\"hidden\":false},{\"id\":\"7961\",\"name\":\"Guitar L\",\"type\":\"audio_track\",\"trackNumber\":3,\"presentationOrder\":3,\"hidden\":false},{\"id\":\"8034\",\"name\":\"Guitar R\",\"type\":\"audio_track\",\"trackNumber\":4,\"presentationOrder\":4,\"hidden\":false},{\"id\":\"278\",\"name\":\"Guitar Lead\",\"type\":\"audio_track\",\"trackNumber\":5,\"presentationOrder\":5,\"hidden\":false},{\"id\":\"6817\",\"name\":\"Guitar Clean\",\"type\":\"audio_track\",\"trackNumber\":6,\"presentationOrder\":6,\"hidden\":false},{\"id\":\"7888\",\"name\":\"Bass\",\"type\":\"audio_track\",\"trackNumber\":7,\"presentationOrder\":7,\"hidden\":false},{\"id\":\"12659\",\"name\":\"Drum Extra\",\"type\":\"midi_track\",\"trackNumber\":8,\"presentationOrder\":8,\"hidden\":false},{\"id\":\"4865\",\"name\":\"Drums\",\"type\":\"midi_track\",\"trackNumber\":9,\"presentationOrder\":9,\"hidden\":false},{\"id\":\"4995\",\"name\":\"AmbLeft\",\"type\":\"audio_track\",\"trackNumber\":10,\"presentationOrder\":10,\"hidden\":false},{\"id\":\"5068\",\"name\":\"AmbRight\",\"type\":\"audio_track\",\"trackNumber\":11,\"presentationOrder\":11,\"hidden\":false},{\"id\":\"5141\",\"name\":\"OHLeft\",\"type\":\"audio_track\",\"trackNumber\":12,\"presentationOrder\":12,\"hidden\":false},{\"id\":\"5214\",\"name\":\"OHRight\",\"type\":\"audio_track\",\"trackNumber\":13,\"presentationOrder\":13,\"hidden\":false},{\"id\":\"5287\",\"name\":\"OHCenter\",\"type\":\"audio_track\",\"trackNumber\":14,\"presentationOrder\":14,\"hidden\":false},{\"id\":\"5360\",\"name\":\"HiHat\",\"type\":\"audio_track\",\"trackNumber\":15,\"presentationOrder\":15,\"hidden\":false},{\"id\":\"5433\",\"name\":\"Ride\",\"type\":\"audio_track\",\"trackNumber\":16,\"presentationOrder\":16,\"hidden\":false},{\"id\":\"5506\",\"name\":\"SnareTop\",\"type\":\"audio_track\",\"trackNumber\":17,\"presentationOrder\":17,\"hidden\":false},{\"id\":\"5579\",\"name\":\"SnareBottom\",\"type\":\"audio_track\",\"trackNumber\":18,\"presentationOrder\":18,\"hidden\":false},{\"id\":\"5652\",\"name\":\"Tom1\",\"type\":\"audio_track\",\"trackNumber\":19,\"presentationOrder\":19,\"hidden\":false},{\"id\":\"5725\",\"name\":\"Tom2\",\"type\":\"audio_track\",\"trackNumber\":20,\"presentationOrder\":20,\"hidden\":false},{\"id\":\"5798\",\"name\":\"FTom1\",\"type\":\"audio_track\",\"trackNumber\":21,\"presentationOrder\":21,\"hidden\":false},{\"id\":\"5871\",\"name\":\"FTom2\",\"type\":\"audio_track\",\"trackNumber\":22,\"presentationOrder\":22,\"hidden\":false},{\"id\":\"5944\",\"name\":\"KDrumInside\",\"type\":\"audio_track\",\"trackNumber\":23,\"presentationOrder\":23,\"hidden\":false},{\"id\":\"6017\",\"name\":\"KDrumOutside\",\"type\":\"audio_track\",\"trackNumber\":24,\"presentationOrder\":24,\"hidden\":false}]}"
+    }
+  ],
+  "structuredContent": {
+    "tracks": [
+      {
+        "id": "79",
+        "name": "Master",
+        "type": "bus",
+        "trackNumber": 0,
+        "presentationOrder": 0,
+        "hidden": false
+      },
+      {
+        "id": "7791",
+        "name": "Vocals",
+        "type": "audio_track",
+        "trackNumber": 1,
+        "presentationOrder": 1,
+        "hidden": false
+      },
+      {
+        "id": "13925",
+        "name": "Vocals 2",
+        "type": "audio_track",
+        "trackNumber": 2,
+        "presentationOrder": 2,
+        "hidden": false
+      },
+      {
+        "id": "7961",
+        "name": "Guitar L",
+        "type": "audio_track",
+        "trackNumber": 3,
+        "presentationOrder": 3,
+        "hidden": false
+      },
+      {
+        "id": "8034",
+        "name": "Guitar R",
+        "type": "audio_track",
+        "trackNumber": 4,
+        "presentationOrder": 4,
+        "hidden": false
+      },
+      {
+        "id": "278",
+        "name": "Guitar Lead",
+        "type": "audio_track",
+        "trackNumber": 5,
+        "presentationOrder": 5,
+        "hidden": false
+      },
+      {
+        "id": "6817",
+        "name": "Guitar Clean",
+        "type": "audio_track",
+        "trackNumber": 6,
+        "presentationOrder": 6,
+        "hidden": false
+      },
+      {
+        "id": "7888",
+        "name": "Bass",
+        "type": "audio_track",
+        "trackNumber": 7,
+        "presentationOrder": 7,
+        "hidden": false
+      },
+      {
+        "id": "12659",
+        "name": "Drum Extra",
+        "type": "midi_track",
+        "trackNumber": 8,
+        "presentationOrder": 8,
+        "hidden": false
+      },
+      {
+        "id": "4865",
+        "name": "Drums",
+        "type": "midi_track",
+        "trackNumber": 9,
+        "presentationOrder": 9,
+        "hidden": false
+      },
+      {
+        "id": "4995",
+        "name": "AmbLeft",
+        "type": "audio_track",
+        "trackNumber": 10,
+        "presentationOrder": 10,
+        "hidden": false
+      },
+      {
+        "id": "5068",
+        "name": "AmbRight",
+        "type": "audio_track",
+        "trackNumber": 11,
+        "presentationOrder": 11,
+        "hidden": false
+      },
+      {
+        "id": "5141",
+        "name": "OHLeft",
+        "type": "audio_track",
+        "trackNumber": 12,
+        "presentationOrder": 12,
+        "hidden": false
+      },
+      {
+        "id": "5214",
+        "name": "OHRight",
+        "type": "audio_track",
+        "trackNumber": 13,
+        "presentationOrder": 13,
+        "hidden": false
+      },
+      {
+        "id": "5287",
+        "name": "OHCenter",
+        "type": "audio_track",
+        "trackNumber": 14,
+        "presentationOrder": 14,
+        "hidden": false
+      },
+      {
+        "id": "5360",
+        "name": "HiHat",
+        "type": "audio_track",
+        "trackNumber": 15,
+        "presentationOrder": 15,
+        "hidden": false
+      },
+      {
+        "id": "5433",
+        "name": "Ride",
+        "type": "audio_track",
+        "trackNumber": 16,
+        "presentationOrder": 16,
+        "hidden": false
+      },
+      {
+        "id": "5506",
+        "name": "SnareTop",
+        "type": "audio_track",
+        "trackNumber": 17,
+        "presentationOrder": 17,
+        "hidden": false
+      },
+      {
+        "id": "5579",
+        "name": "SnareBottom",
+        "type": "audio_track",
+        "trackNumber": 18,
+        "presentationOrder": 18,
+        "hidden": false
+      },
+      {
+        "id": "5652",
+        "name": "Tom1",
+        "type": "audio_track",
+        "trackNumber": 19,
+        "presentationOrder": 19,
+        "hidden": false
+      },
+      {
+        "id": "5725",
+        "name": "Tom2",
+        "type": "audio_track",
+        "trackNumber": 20,
+        "presentationOrder": 20,
+        "hidden": false
+      },
+      {
+        "id": "5798",
+        "name": "FTom1",
+        "type": "audio_track",
+        "trackNumber": 21,
+        "presentationOrder": 21,
+        "hidden": false
+      },
+      {
+        "id": "5871",
+        "name": "FTom2",
+        "type": "audio_track",
+        "trackNumber": 22,
+        "presentationOrder": 22,
+        "hidden": false
+      },
+      {
+        "id": "5944",
+        "name": "KDrumInside",
+        "type": "audio_track",
+        "trackNumber": 23,
+        "presentationOrder": 23,
+        "hidden": false
+      },
+      {
+        "id": "6017",
+        "name": "KDrumOutside",
+        "type": "audio_track",
+        "trackNumber": 24,
+        "presentationOrder": 24,
+        "hidden": false
+      }
+    ]
+  },
+  "isError": false,
+  "resultType": "complete"
+}

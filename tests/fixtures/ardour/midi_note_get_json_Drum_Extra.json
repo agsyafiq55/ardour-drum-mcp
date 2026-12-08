@@ -1,0 +1,82 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"region\":{\"regionId\":\"13093\",\"name\":\"Drum Extra.1\",\"type\":\"midi\",\"playlistId\":\"12397\",\"startSample\":7488000,\"endSample\":8196923,\"lengthSamples\":708923,\"startBbt\":{\"bars\":105,\"beats\":1,\"ticks\":0,\"text\":\"105|1|0\"},\"endBbt\":{\"bars\":113,\"beats\":1,\"ticks\":0,\"text\":\"113|1|0\"}},\"midi\":{\"channel_base\":\"one\",\"channel\":1,\"is_drum_mode\":false,\"time_signature\":\"4/4\",\"ticks_per_quarter\":480,\"midi_events\":[{\"bar\":1,\"b\":3,\"t\":0,\"n\":38,\"v\":123,\"l\":0.125},{\"bar\":3,\"b\":3,\"t\":0,\"n\":38,\"v\":123,\"l\":0.125},{\"bar\":5,\"b\":3,\"t\":0,\"n\":38,\"v\":123,\"l\":0.125},{\"bar\":7,\"b\":3,\"t\":0,\"n\":38,\"v\":123,\"l\":0.125}]},\"summary\":{\"notesInRegion\":4,\"notesExported\":4,\"eventsExported\":4,\"defaultChannel\":1,\"defaultChannelRaw\":0},\"warnings\":[]}"
+    }
+  ],
+  "structuredContent": {
+    "region": {
+      "regionId": "13093",
+      "name": "Drum Extra.1",
+      "type": "midi",
+      "playlistId": "12397",
+      "startSample": 7488000,
+      "endSample": 8196923,
+      "lengthSamples": 708923,
+      "startBbt": {
+        "bars": 105,
+        "beats": 1,
+        "ticks": 0,
+        "text": "105|1|0"
+      },
+      "endBbt": {
+        "bars": 113,
+        "beats": 1,
+        "ticks": 0,
+        "text": "113|1|0"
+      }
+    },
+    "midi": {
+      "channel_base": "one",
+      "channel": 1,
+      "is_drum_mode": false,
+      "time_signature": "4/4",
+      "ticks_per_quarter": 480,
+      "midi_events": [
+        {
+          "bar": 1,
+          "b": 3,
+          "t": 0,
+          "n": 38,
+          "v": 123,
+          "l": 0.125
+        },
+        {
+          "bar": 3,
+          "b": 3,
+          "t": 0,
+          "n": 38,
+          "v": 123,
+          "l": 0.125
+        },
+        {
+          "bar": 5,
+          "b": 3,
+          "t": 0,
+          "n": 38,
+          "v": 123,
+          "l": 0.125
+        },
+        {
+          "bar": 7,
+          "b": 3,
+          "t": 0,
+          "n": 38,
+          "v": 123,
+          "l": 0.125
+        }
+      ]
+    },
+    "summary": {
+      "notesInRegion": 4,
+      "notesExported": 4,
+      "eventsExported": 4,
+      "defaultChannel": 1,
+      "defaultChannelRaw": 0
+    },
+    "warnings": []
+  },
+  "isError": false,
+  "resultType": "complete"
+}

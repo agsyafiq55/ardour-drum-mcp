@@ -1,0 +1,12 @@
+id: fill_snare_build_32
+style: fill
+kind: fill
+bpm: 100-200
+steps_per_beat: 8
+time_sig: 4/4
+bars: 1
+tags: fill, snare, build, 32nds
+# Rate doubles each beat (8ths, 16ths, 32nds) and the last beat is all accents, so it crescendos into the next bar.
+description: Snare build - 8ths, then 16ths, then 32nds, ending on accented 32nds
+K: x.......|x.......|x.......|x.......
+S: x...x...|x.x.x.x.|xxxxxxxx|XXXXXXXX

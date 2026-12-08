@@ -1,0 +1,12 @@
+id: double_bass_16ths_34
+style: double_bass
+kind: groove
+bpm: 110-190
+steps_per_beat: 4
+time_sig: 3/4
+bars: 1
+tags: double_bass, mid_tempo, crash, 3/4
+description: 3/4 constant 16th double kicks, snare on 2, crash on every beat
+K: xxxx|xxxx|xxxx
+S: ....|X...|....
+C: x...|x...|x...

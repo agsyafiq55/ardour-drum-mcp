@@ -1,0 +1,12 @@
+id: skank_beat
+style: skank_beat
+kind: groove
+bpm: 140-200
+steps_per_beat: 4
+time_sig: 4/4
+bars: 1
+tags: skank, mid_fast, ride
+description: Half-speed blast - kick on the beat, snare and ride together on every off-8th
+K: x...|x...|x...|x...
+S: ..x.|..x.|..x.|..x.
+R: ..x.|..x.|..x.|..x.

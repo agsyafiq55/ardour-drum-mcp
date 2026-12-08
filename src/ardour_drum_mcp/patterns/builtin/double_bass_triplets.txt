@@ -1,0 +1,12 @@
+id: double_bass_triplets
+style: double_bass
+kind: groove
+bpm: 100-160
+steps_per_beat: 3
+time_sig: 4/4
+bars: 1
+tags: double_bass, triplets, gallop, ride
+description: Triplet 8th double kicks, snare on 2 and 4, ride on every beat
+K: xxx|xxx|xxx|xxx
+S: ...|X..|...|X..
+R: x..|x..|x..|x..

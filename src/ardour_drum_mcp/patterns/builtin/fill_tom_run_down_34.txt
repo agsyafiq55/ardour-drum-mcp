@@ -1,0 +1,14 @@
+id: fill_tom_run_down_34
+style: fill
+kind: fill
+bpm: 100-220
+steps_per_beat: 4
+time_sig: 3/4
+bars: 1
+tags: fill, toms, 16ths, 3/4
+description: 3/4 16th tom run down - high tom, mid tom, then both floor toms in the last beat - over quarter kicks
+K: x...|x...|x...
+T1: Xxxx|....|....
+T2: ....|Xxxx|....
+F1: ....|....|Xx..
+F2: ....|....|..xX

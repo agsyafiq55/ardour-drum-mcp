@@ -1,0 +1,12 @@
+id: gravity_blast
+style: gravity_blast
+kind: groove
+bpm: 120-200
+steps_per_beat: 8
+time_sig: 4/4
+bars: 1
+tags: blast, very_fast, roll, 32nds
+description: Single-snare 32nd roll with kick and crash on beats 1 and 3
+K: x.......|........|x.......|........
+S: xxxxxxxx|xxxxxxxx|xxxxxxxx|xxxxxxxx
+C: X.......|........|X.......|........

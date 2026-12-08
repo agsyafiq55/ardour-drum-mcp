@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Hand-written test midimap in the DrumGizmo format. -->
+<midimap>
+  <map note="35" instr="KDrumL"/>
+  <map note="36" instr="KDrumR"/>
+  <map note="37" instr="SnareRest"/>
+  <map note="38" instr="Snare"/>
+  <map note="40" instr="Snare"/>
+  <map note="39" instr="SnareRim"/>
+  <map note="42" instr="HihatClosed"/>
+  <map note="46" instr="HihatOpen"/>
+  <map note="44" instr="HihatPedal"/>
+  <map note="49" instr="CrashL"/>
+  <map note="55" instr="CrashLStopped"/>
+  <map note="57" instr="CrashR"/>
+  <map note="51" instr="RideR"/>
+  <map note="53" instr="RideRBell"/>
+  <map note="54" instr="ChinaL"/>
+  <map note="48" instr="Tom1"/>
+  <map note="47" instr="Tom2"/>
+  <map note="43" instr="FTom1"/>
+  <map note="41" instr="FTom2"/>
+  <map note="60" instr="Tom1Xtra"/>
+</midimap>

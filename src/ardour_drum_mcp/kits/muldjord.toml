@@ -1,0 +1,22 @@
+# DrumGizmo MuldjordKit.
+# These numbers follow the kit's usual Midimap, but check them against the
+# Midimap XML that ships with your copy of the kit. You can also skip this file
+# and set DRUM_KIT=/path/to/Midimap.xml to load the kit's own map directly.
+name = "muldjord"
+
+[notes]
+# Two kick samples: hits alternate right foot (36) and left foot (35).
+K = [36, 35]
+S = [38]
+H = [42]
+O = [46]
+P = [44]
+R = [51]
+B = [53]
+C = [49]
+C2 = [57]
+X = [54]
+T1 = [48]
+T2 = [47]
+F1 = [43]
+F2 = [41]

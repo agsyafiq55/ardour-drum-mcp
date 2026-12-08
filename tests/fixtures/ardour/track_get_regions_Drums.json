@@ -1,0 +1,499 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"id\":\"4865\",\"name\":\"Drums\",\"type\":\"midi_track\",\"playlistId\":\"4944\",\"includeHidden\":false,\"regions\":[{\"regionId\":\"6178\",\"name\":\"Drums A-2\",\"type\":\"midi\",\"startSample\":1800000,\"endSample\":2088000,\"lengthSamples\":288000,\"startBbt\":{\"bars\":26,\"beats\":1,\"ticks\":0,\"text\":\"26|1|0\"},\"endBbt\":{\"bars\":30,\"beats\":1,\"ticks\":0,\"text\":\"30|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"8905\",\"name\":\"Drums A-7\",\"type\":\"midi\",\"startSample\":2088000,\"endSample\":2376000,\"lengthSamples\":288000,\"startBbt\":{\"bars\":30,\"beats\":1,\"ticks\":0,\"text\":\"30|1|0\"},\"endBbt\":{\"bars\":34,\"beats\":1,\"ticks\":0,\"text\":\"34|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"8873\",\"name\":\"Drums A-6\",\"type\":\"midi\",\"startSample\":2376000,\"endSample\":2664000,\"lengthSamples\":288000,\"startBbt\":{\"bars\":34,\"beats\":1,\"ticks\":0,\"text\":\"34|1|0\"},\"endBbt\":{\"bars\":38,\"beats\":1,\"ticks\":0,\"text\":\"38|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"6321\",\"name\":\"Drums B-7.1\",\"type\":\"midi\",\"startSample\":2664000,\"endSample\":2952000,\"lengthSamples\":288000,\"startBbt\":{\"bars\":38,\"beats\":1,\"ticks\":0,\"text\":\"38|1|0\"},\"endBbt\":{\"bars\":42,\"beats\":1,\"ticks\":0,\"text\":\"42|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"10487\",\"name\":\"Drums B-8.1\",\"type\":\"midi\",\"startSample\":2952000,\"endSample\":3240000,\"lengthSamples\":288000,\"startBbt\":{\"bars\":42,\"beats\":1,\"ticks\":0,\"text\":\"42|1|0\"},\"endBbt\":{\"bars\":46,\"beats\":1,\"ticks\":0,\"text\":\"46|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"10502\",\"name\":\"Drums B-9.1\",\"type\":\"midi\",\"startSample\":3240000,\"endSample\":3528000,\"lengthSamples\":288000,\"startBbt\":{\"bars\":46,\"beats\":1,\"ticks\":0,\"text\":\"46|1|0\"},\"endBbt\":{\"bars\":50,\"beats\":1,\"ticks\":0,\"text\":\"50|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"10517\",\"name\":\"Drums B-10.1\",\"type\":\"midi\",\"startSample\":3528000,\"endSample\":3744000,\"lengthSamples\":216000,\"startBbt\":{\"bars\":50,\"beats\":1,\"ticks\":0,\"text\":\"50|1|0\"},\"endBbt\":{\"bars\":53,\"beats\":1,\"ticks\":0,\"text\":\"53|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"10230\",\"name\":\"Drums A-10\",\"type\":\"midi\",\"startSample\":3816000,\"endSample\":4104000,\"lengthSamples\":288000,\"startBbt\":{\"bars\":54,\"beats\":1,\"ticks\":0,\"text\":\"54|1|0\"},\"endBbt\":{\"bars\":58,\"beats\":1,\"ticks\":0,\"text\":\"58|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"10223\",\"name\":\"Drums A-9\",\"type\":\"midi\",\"startSample\":4104000,\"endSample\":4392000,\"lengthSamples\":288000,\"startBbt\":{\"bars\":58,\"beats\":1,\"ticks\":0,\"text\":\"58|1|0\"},\"endBbt\":{\"bars\":62,\"beats\":1,\"ticks\":0,\"text\":\"62|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"10297\",\"name\":\"Drums A-11\",\"type\":\"midi\",\"startSample\":4392000,\"endSample\":4680000,\"lengthSamples\":288000,\"startBbt\":{\"bars\":62,\"beats\":1,\"ticks\":0,\"text\":\"62|1|0\"},\"endBbt\":{\"bars\":66,\"beats\":1,\"ticks\":0,\"text\":\"66|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"10344\",\"name\":\"Drums A-12\",\"type\":\"midi\",\"startSample\":4680000,\"endSample\":4968000,\"lengthSamples\":288000,\"startBbt\":{\"bars\":66,\"beats\":1,\"ticks\":0,\"text\":\"66|1|0\"},\"endBbt\":{\"bars\":70,\"beats\":1,\"ticks\":0,\"text\":\"70|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"11614\",\"name\":\"Drums B-19.1\",\"type\":\"midi\",\"startSample\":4968000,\"endSample\":5256000,\"lengthSamples\":288000,\"startBbt\":{\"bars\":70,\"beats\":1,\"ticks\":0,\"text\":\"70|1|0\"},\"endBbt\":{\"bars\":74,\"beats\":1,\"ticks\":0,\"text\":\"74|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"11621\",\"name\":\"Drums B-20.1\",\"type\":\"midi\",\"startSample\":5256000,\"endSample\":5544000,\"lengthSamples\":288000,\"startBbt\":{\"bars\":74,\"beats\":1,\"ticks\":0,\"text\":\"74|1|0\"},\"endBbt\":{\"bars\":78,\"beats\":1,\"ticks\":0,\"text\":\"78|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"11628\",\"name\":\"Drums B-21.1\",\"type\":\"midi\",\"startSample\":5544000,\"endSample\":5832000,\"lengthSamples\":288000,\"startBbt\":{\"bars\":78,\"beats\":1,\"ticks\":0,\"text\":\"78|1|0\"},\"endBbt\":{\"bars\":82,\"beats\":1,\"ticks\":0,\"text\":\"82|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"11635\",\"name\":\"Drums B-22.1\",\"type\":\"midi\",\"startSample\":5832000,\"endSample\":6048000,\"lengthSamples\":216000,\"startBbt\":{\"bars\":82,\"beats\":1,\"ticks\":0,\"text\":\"82|1|0\"},\"endBbt\":{\"bars\":85,\"beats\":1,\"ticks\":0,\"text\":\"85|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"10447\",\"name\":\"Drums A-17\",\"type\":\"midi\",\"startSample\":6120000,\"endSample\":6408000,\"lengthSamples\":288000,\"startBbt\":{\"bars\":86,\"beats\":1,\"ticks\":0,\"text\":\"86|1|0\"},\"endBbt\":{\"bars\":90,\"beats\":1,\"ticks\":0,\"text\":\"90|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"10454\",\"name\":\"Drums A-18\",\"type\":\"midi\",\"startSample\":6408000,\"endSample\":6696000,\"lengthSamples\":288000,\"startBbt\":{\"bars\":90,\"beats\":1,\"ticks\":0,\"text\":\"90|1|0\"},\"endBbt\":{\"bars\":94,\"beats\":1,\"ticks\":0,\"text\":\"94|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"10461\",\"name\":\"Drums A-19\",\"type\":\"midi\",\"startSample\":6696000,\"endSample\":6984000,\"lengthSamples\":288000,\"startBbt\":{\"bars\":94,\"beats\":1,\"ticks\":0,\"text\":\"94|1|0\"},\"endBbt\":{\"bars\":98,\"beats\":1,\"ticks\":0,\"text\":\"98|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"10468\",\"name\":\"Drums A-20\",\"type\":\"midi\",\"startSample\":6984000,\"endSample\":7272000,\"lengthSamples\":288000,\"startBbt\":{\"bars\":98,\"beats\":1,\"ticks\":0,\"text\":\"98|1|0\"},\"endBbt\":{\"bars\":102,\"beats\":1,\"ticks\":0,\"text\":\"102|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false},{\"regionId\":\"11731\",\"name\":\"Drums C.2\",\"type\":\"midi\",\"startSample\":7488000,\"endSample\":8196923,\"lengthSamples\":708923,\"startBbt\":{\"bars\":105,\"beats\":1,\"ticks\":0,\"text\":\"105|1|0\"},\"endBbt\":{\"bars\":113,\"beats\":1,\"ticks\":0,\"text\":\"113|1|0\"},\"hidden\":false,\"muted\":false,\"locked\":false,\"positionLocked\":false}]}"
+    }
+  ],
+  "structuredContent": {
+    "id": "4865",
+    "name": "Drums",
+    "type": "midi_track",
+    "playlistId": "4944",
+    "includeHidden": false,
+    "regions": [
+      {
+        "regionId": "6178",
+        "name": "Drums A-2",
+        "type": "midi",
+        "startSample": 1800000,
+        "endSample": 2088000,
+        "lengthSamples": 288000,
+        "startBbt": {
+          "bars": 26,
+          "beats": 1,
+          "ticks": 0,
+          "text": "26|1|0"
+        },
+        "endBbt": {
+          "bars": 30,
+          "beats": 1,
+          "ticks": 0,
+          "text": "30|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "8905",
+        "name": "Drums A-7",
+        "type": "midi",
+        "startSample": 2088000,
+        "endSample": 2376000,
+        "lengthSamples": 288000,
+        "startBbt": {
+          "bars": 30,
+          "beats": 1,
+          "ticks": 0,
+          "text": "30|1|0"
+        },
+        "endBbt": {
+          "bars": 34,
+          "beats": 1,
+          "ticks": 0,
+          "text": "34|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "8873",
+        "name": "Drums A-6",
+        "type": "midi",
+        "startSample": 2376000,
+        "endSample": 2664000,
+        "lengthSamples": 288000,
+        "startBbt": {
+          "bars": 34,
+          "beats": 1,
+          "ticks": 0,
+          "text": "34|1|0"
+        },
+        "endBbt": {
+          "bars": 38,
+          "beats": 1,
+          "ticks": 0,
+          "text": "38|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "6321",
+        "name": "Drums B-7.1",
+        "type": "midi",
+        "startSample": 2664000,
+        "endSample": 2952000,
+        "lengthSamples": 288000,
+        "startBbt": {
+          "bars": 38,
+          "beats": 1,
+          "ticks": 0,
+          "text": "38|1|0"
+        },
+        "endBbt": {
+          "bars": 42,
+          "beats": 1,
+          "ticks": 0,
+          "text": "42|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "10487",
+        "name": "Drums B-8.1",
+        "type": "midi",
+        "startSample": 2952000,
+        "endSample": 3240000,
+        "lengthSamples": 288000,
+        "startBbt": {
+          "bars": 42,
+          "beats": 1,
+          "ticks": 0,
+          "text": "42|1|0"
+        },
+        "endBbt": {
+          "bars": 46,
+          "beats": 1,
+          "ticks": 0,
+          "text": "46|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "10502",
+        "name": "Drums B-9.1",
+        "type": "midi",
+        "startSample": 3240000,
+        "endSample": 3528000,
+        "lengthSamples": 288000,
+        "startBbt": {
+          "bars": 46,
+          "beats": 1,
+          "ticks": 0,
+          "text": "46|1|0"
+        },
+        "endBbt": {
+          "bars": 50,
+          "beats": 1,
+          "ticks": 0,
+          "text": "50|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "10517",
+        "name": "Drums B-10.1",
+        "type": "midi",
+        "startSample": 3528000,
+        "endSample": 3744000,
+        "lengthSamples": 216000,
+        "startBbt": {
+          "bars": 50,
+          "beats": 1,
+          "ticks": 0,
+          "text": "50|1|0"
+        },
+        "endBbt": {
+          "bars": 53,
+          "beats": 1,
+          "ticks": 0,
+          "text": "53|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "10230",
+        "name": "Drums A-10",
+        "type": "midi",
+        "startSample": 3816000,
+        "endSample": 4104000,
+        "lengthSamples": 288000,
+        "startBbt": {
+          "bars": 54,
+          "beats": 1,
+          "ticks": 0,
+          "text": "54|1|0"
+        },
+        "endBbt": {
+          "bars": 58,
+          "beats": 1,
+          "ticks": 0,
+          "text": "58|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "10223",
+        "name": "Drums A-9",
+        "type": "midi",
+        "startSample": 4104000,
+        "endSample": 4392000,
+        "lengthSamples": 288000,
+        "startBbt": {
+          "bars": 58,
+          "beats": 1,
+          "ticks": 0,
+          "text": "58|1|0"
+        },
+        "endBbt": {
+          "bars": 62,
+          "beats": 1,
+          "ticks": 0,
+          "text": "62|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "10297",
+        "name": "Drums A-11",
+        "type": "midi",
+        "startSample": 4392000,
+        "endSample": 4680000,
+        "lengthSamples": 288000,
+        "startBbt": {
+          "bars": 62,
+          "beats": 1,
+          "ticks": 0,
+          "text": "62|1|0"
+        },
+        "endBbt": {
+          "bars": 66,
+          "beats": 1,
+          "ticks": 0,
+          "text": "66|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "10344",
+        "name": "Drums A-12",
+        "type": "midi",
+        "startSample": 4680000,
+        "endSample": 4968000,
+        "lengthSamples": 288000,
+        "startBbt": {
+          "bars": 66,
+          "beats": 1,
+          "ticks": 0,
+          "text": "66|1|0"
+        },
+        "endBbt": {
+          "bars": 70,
+          "beats": 1,
+          "ticks": 0,
+          "text": "70|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "11614",
+        "name": "Drums B-19.1",
+        "type": "midi",
+        "startSample": 4968000,
+        "endSample": 5256000,
+        "lengthSamples": 288000,
+        "startBbt": {
+          "bars": 70,
+          "beats": 1,
+          "ticks": 0,
+          "text": "70|1|0"
+        },
+        "endBbt": {
+          "bars": 74,
+          "beats": 1,
+          "ticks": 0,
+          "text": "74|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "11621",
+        "name": "Drums B-20.1",
+        "type": "midi",
+        "startSample": 5256000,
+        "endSample": 5544000,
+        "lengthSamples": 288000,
+        "startBbt": {
+          "bars": 74,
+          "beats": 1,
+          "ticks": 0,
+          "text": "74|1|0"
+        },
+        "endBbt": {
+          "bars": 78,
+          "beats": 1,
+          "ticks": 0,
+          "text": "78|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "11628",
+        "name": "Drums B-21.1",
+        "type": "midi",
+        "startSample": 5544000,
+        "endSample": 5832000,
+        "lengthSamples": 288000,
+        "startBbt": {
+          "bars": 78,
+          "beats": 1,
+          "ticks": 0,
+          "text": "78|1|0"
+        },
+        "endBbt": {
+          "bars": 82,
+          "beats": 1,
+          "ticks": 0,
+          "text": "82|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "11635",
+        "name": "Drums B-22.1",
+        "type": "midi",
+        "startSample": 5832000,
+        "endSample": 6048000,
+        "lengthSamples": 216000,
+        "startBbt": {
+          "bars": 82,
+          "beats": 1,
+          "ticks": 0,
+          "text": "82|1|0"
+        },
+        "endBbt": {
+          "bars": 85,
+          "beats": 1,
+          "ticks": 0,
+          "text": "85|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "10447",
+        "name": "Drums A-17",
+        "type": "midi",
+        "startSample": 6120000,
+        "endSample": 6408000,
+        "lengthSamples": 288000,
+        "startBbt": {
+          "bars": 86,
+          "beats": 1,
+          "ticks": 0,
+          "text": "86|1|0"
+        },
+        "endBbt": {
+          "bars": 90,
+          "beats": 1,
+          "ticks": 0,
+          "text": "90|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "10454",
+        "name": "Drums A-18",
+        "type": "midi",
+        "startSample": 6408000,
+        "endSample": 6696000,
+        "lengthSamples": 288000,
+        "startBbt": {
+          "bars": 90,
+          "beats": 1,
+          "ticks": 0,
+          "text": "90|1|0"
+        },
+        "endBbt": {
+          "bars": 94,
+          "beats": 1,
+          "ticks": 0,
+          "text": "94|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "10461",
+        "name": "Drums A-19",
+        "type": "midi",
+        "startSample": 6696000,
+        "endSample": 6984000,
+        "lengthSamples": 288000,
+        "startBbt": {
+          "bars": 94,
+          "beats": 1,
+          "ticks": 0,
+          "text": "94|1|0"
+        },
+        "endBbt": {
+          "bars": 98,
+          "beats": 1,
+          "ticks": 0,
+          "text": "98|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "10468",
+        "name": "Drums A-20",
+        "type": "midi",
+        "startSample": 6984000,
+        "endSample": 7272000,
+        "lengthSamples": 288000,
+        "startBbt": {
+          "bars": 98,
+          "beats": 1,
+          "ticks": 0,
+          "text": "98|1|0"
+        },
+        "endBbt": {
+          "bars": 102,
+          "beats": 1,
+          "ticks": 0,
+          "text": "102|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      },
+      {
+        "regionId": "11731",
+        "name": "Drums C.2",
+        "type": "midi",
+        "startSample": 7488000,
+        "endSample": 8196923,
+        "lengthSamples": 708923,
+        "startBbt": {
+          "bars": 105,
+          "beats": 1,
+          "ticks": 0,
+          "text": "105|1|0"
+        },
+        "endBbt": {
+          "bars": 113,
+          "beats": 1,
+          "ticks": 0,
+          "text": "113|1|0"
+        },
+        "hidden": false,
+        "muted": false,
+        "locked": false,
+        "positionLocked": false
+      }
+    ]
+  },
+  "isError": false,
+  "resultType": "complete"
+}
