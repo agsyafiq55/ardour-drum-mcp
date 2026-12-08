@@ -1,5 +1,17 @@
 # Ardour Drum MCP
 
+[![Latest tag](https://img.shields.io/github/v/tag/agsyafiq55/ardour-drum-mcp?sort=semver&label=tag)](https://github.com/agsyafiq55/ardour-drum-mcp/tags)
+[![Release](https://img.shields.io/github/v/release/agsyafiq55/ardour-drum-mcp?sort=semver)](https://github.com/agsyafiq55/ardour-drum-mcp/releases/latest)
+[![CI](https://github.com/agsyafiq55/ardour-drum-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/agsyafiq55/ardour-drum-mcp/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/github/license/agsyafiq55/ardour-drum-mcp)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue?logo=python&logoColor=white)](pyproject.toml)
+[![MCP](https://img.shields.io/badge/MCP-server-8A2BE2)](https://modelcontextprotocol.io)
+[![Ardour](https://img.shields.io/badge/Ardour-9.5%2B-orange)](https://ardour.org)
+[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-fe5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org)
+[![Renovate](https://img.shields.io/badge/renovate-enabled-brightgreen?logo=renovatebot)](https://docs.renovatebot.com)
+[![Last commit](https://img.shields.io/github/last-commit/agsyafiq55/ardour-drum-mcp)](https://github.com/agsyafiq55/ardour-drum-mcp/commits/main)
+[![Issues](https://img.shields.io/github/issues/agsyafiq55/ardour-drum-mcp)](https://github.com/agsyafiq55/ardour-drum-mcp/issues)
+
 A local [MCP](https://modelcontextprotocol.io) server that writes MIDI drum parts into [Ardour](https://ardour.org), based on your song's structure. You ask Claude something like *"add black metal drums to this song"*. Claude reads the song, picks a beat for each section, shows you a preview, and writes the drums onto a new MIDI track.
 
 Black metal is the first genre. Everything else in the code is genre-agnostic.
@@ -135,7 +147,11 @@ Pattern packs keep their own licenses. Don't commit them to this repo.
 - The tempo map comes from the **saved** session file (Ardour's MCP server doesn't expose it), so save after tempo changes.
 - Structure comes from markers and region positions. The audio itself isn't analysed yet (planned).
 - Ardour's MCP server has no "delete region" tool. To remove generated drums, use Undo in Ardour (two steps per region) or delete them by hand.
+- A new MIDI track has no instrument: put a drum plugin (e.g. DrumGizmo with your kit) on it and route it like your other drum tracks, or it stays silent.
+- Ardour's MCP can't write automation, so fades and moment-by-moment volume changes should be drawn in Ardour.
 - Ardour quirks this project works around are listed in [CLAUDE.md](CLAUDE.md#ardour-quirks-verified-on-98).
+
+Lessons from a full real-song session are in [docs/session-learnings.md](docs/session-learnings.md), and planned work is in [docs/roadmap.md](docs/roadmap.md).
 
 ## Development
 

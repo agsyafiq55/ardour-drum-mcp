@@ -20,6 +20,17 @@ Local MCP server (Python, `mcp` 2.x `MCPServer` + `mido`) that generates MIDI dr
 - Split or copy-pasted regions share one source: editing notes in one changes every region that shows those positions
 - But some copies get their own source with the SAME note IDs: a noteId is only unique per region/source, so never dedupe edits by noteId across regions; check by editing one and re-reading the others
 - No region-delete tool; `session_undo` takes 2 steps per imported region
+- Find regions by track + position, never by name: user edits rename them
+- Fresh state: `session_quick_snapshot` (no switch) writes the current session to a new file. In it, region position is the part after `@` in `length`, routes point to playlists by `audio-playlist` ID, times are `a<superclock>` (5880/sample at 48 kHz) or `b<ticks>` (1920/quarter)
+- `plugin_add_*` position isn't reliable on the Master bus: re-read the chain and address plugins by name before setting params
+- Every region split adds 64-sample fades, so volume ramps made of many short pieces flutter audibly. Volume changes belong in automation (not available via MCP)
+- `track_set_mute` takes `value`
+
+## Working on a user's session
+- Only on a copy; check it's the copy before every write. Measure first, log old values, read back after
+- Every generated or edited drum part must pass the playability check (2 hands, 2 feet, human speeds)
+- When the user flags one problem, change only that one
+- Details: `docs/session-learnings.md`; planned work: `docs/roadmap.md`
 
 ## Pattern library
 - Text grids (`docs/grid-format.md`); user `.mid` packs are converted to grids
