@@ -15,6 +15,10 @@ Local MCP server (Python, `mcp` 2.x `MCPServer` + `mido`) that generates MIDI dr
 - The new-region import tools measure region length with the tempo/meter at the session START, not at the region. `write_notes` compensates; regions can't be extended afterwards
 - One region per section, so a region never crosses a meter change
 - `midi_note_get_json` exports the region's whole source, not just the visible part
+- `midi_note_import_json_into_region` places events relative to the region's SOURCE start, not the region start: for a trimmed/split region add its offset (`startSourceBeats - startRegionBeats` from `midi_note_list`)
+- `midi_note_edit` with `deltaBeats` has the same bug: on a region with source offset O, a note ends up at `startRegionBeats + delta - O`. Velocity-only edits are safe; for timing on trimmed regions add the offset to the delta (verified: a +2·O correction moves a misplaced note back)
+- Split or copy-pasted regions share one source: editing notes in one changes every region that shows those positions
+- But some copies get their own source with the SAME note IDs: a noteId is only unique per region/source, so never dedupe edits by noteId across regions; check by editing one and re-reading the others
 - No region-delete tool; `session_undo` takes 2 steps per imported region
 
 ## Pattern library
