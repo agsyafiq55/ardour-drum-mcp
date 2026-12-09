@@ -1,0 +1,15 @@
+id: fill_snare_tom_pairs
+style: fill
+kind: fill
+bpm: 100-220
+steps_per_beat: 4
+time_sig: 4/4
+bars: 1
+tags: fill, snare, toms, 16ths
+description: 16th pairs snare-snare-tom-tom moving down from the high tom to the floor, kick on every beat
+K: x...|x...|x...|x...
+S: xx..|xx..|xx..|xx..
+T1: ..Xx|....|....|....
+T2: ....|..Xx|....|....
+F1: ....|....|..Xx|....
+F2: ....|....|....|..XX

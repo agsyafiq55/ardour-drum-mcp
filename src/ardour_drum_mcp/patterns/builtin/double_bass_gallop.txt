@@ -1,0 +1,12 @@
+id: double_bass_gallop
+style: gallop
+kind: groove
+bpm: 100-170
+steps_per_beat: 4
+time_sig: 4/4
+bars: 1
+tags: double_bass, gallop, mid_fast, ride
+description: Gallop kicks (8th + two 16ths) on every beat, snare on 2 and 4, ride quarters
+K: x.xx|x.xx|x.xx|x.xx
+S: ....|X...|....|X...
+R: x...|x...|x...|x...

@@ -1,0 +1,12 @@
+id: skank_beat_crash
+style: skank_beat
+kind: groove
+bpm: 140-210
+steps_per_beat: 4
+time_sig: 4/4
+bars: 1
+tags: skank, thrash, mid_fast, crash
+description: Thrash skank - kick and crash together on every beat, snare on every off-8th
+K: x...|x...|x...|x...
+S: ..x.|..x.|..x.|..x.
+C: X...|x...|x...|x...

@@ -1,0 +1,12 @@
+id: trad_blast_bell_34
+style: traditional_blast
+kind: groove
+bpm: 160-240
+steps_per_beat: 4
+time_sig: 3/4
+bars: 1
+tags: blast, fast, ride_bell, bright, 3/4
+description: 3/4 trad blast with the ride bell on every kick
+K: x.x.|x.x.|x.x.
+S: .x.x|.x.x|.x.x
+B: X.X.|X.X.|X.X.

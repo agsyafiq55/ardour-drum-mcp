@@ -1,0 +1,13 @@
+id: trad_blast_bell
+style: traditional_blast
+kind: groove
+bpm: 160-240
+steps_per_beat: 4
+time_sig: 4/4
+bars: 1
+tags: blast, fast, ride_bell, bright
+# Bell hits are accents: sampled kits (DrumGizmo) trigger weak bell samples below ~110 velocity.
+description: Trad blast with the ride bell on every kick - brighter and more cutting than the ride bow, good for a second half of a verse
+K: x.x.|x.x.|x.x.|x.x.
+S: .x.x|.x.x|.x.x|.x.x
+B: X.X.|X.X.|X.X.|X.X.

@@ -1,0 +1,12 @@
+id: euro_blast_34
+style: euro_blast
+kind: groove
+bpm: 160-240
+steps_per_beat: 4
+time_sig: 3/4
+bars: 1
+tags: blast, fast, ride, euro, 3/4
+description: 3/4 euro blast - kick and snare alternate on 16ths, ride with the snare
+K: x.x.|x.x.|x.x.
+S: .x.x|.x.x|.x.x
+R: .x.x|.x.x|.x.x

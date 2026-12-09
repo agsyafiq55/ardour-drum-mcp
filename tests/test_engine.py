@@ -252,3 +252,49 @@ def test_midi_import_no_drums(tmp_path):
     _write_midi(path, [(0.0, 100, 100)])
     with pytest.raises(ValueError):
         midi_to_grid(path)
+
+
+RIDE_BLAST = Grid("ride_blast", "s", {"K": "x." * 8, "S": ".x" * 8, "C": "", "H": "x." * 8})
+
+
+def test_downbeat_after_fill_is_crash_only():
+    """One hand is still on the drums after a fill: the next downbeat gets the crash
+    and the kick, not the crash plus the groove's cymbal (bar 3 starts at beat 8)."""
+    notes = render_sections(
+        [
+            SectionRequest(start_bar=1, bars=2, crash_first=False, fill_last_bar=True),
+            SectionRequest(start_bar=3, bars=1, crash_first=True),
+        ],
+        resolve_groove=lambda r: RIDE_BLAST,
+        resolve_fill=lambda r: FILL,
+        kit=KIT,
+        time_sig=TimeSig(4, 4),
+        humanize=0,
+    )
+    assert sorted(n.pitch for n in notes if n.start_beats == 8.0) == [36, 49]
+    # Later steps of the same bar keep the hi-hat.
+    assert 8.5 in starts(notes, 42)
+
+
+def test_downbeat_after_fill_without_crash_keeps_one_hand():
+    notes = render_sections(
+        [SectionRequest(start_bar=1, bars=1, crash_first=False, after_fill=True)],
+        resolve_groove=lambda r: Grid("g", "s", {"K": "x" + "." * 15, "S": "x" + "." * 15, "H": "x" + "." * 15}),
+        resolve_fill=lambda r: None,
+        kit=KIT,
+        time_sig=TimeSig(4, 4),
+        humanize=0,
+    )
+    assert sorted(n.pitch for n in notes if n.start_beats == 0.0) == [36, 42]
+
+
+def test_no_after_fill_change_without_a_fill():
+    notes = render_sections(
+        [SectionRequest(start_bar=1, bars=1, crash_first=True)],
+        resolve_groove=lambda r: RIDE_BLAST,
+        resolve_fill=lambda r: None,
+        kit=KIT,
+        time_sig=TimeSig(4, 4),
+        humanize=0,
+    )
+    assert sorted(n.pitch for n in notes if n.start_beats == 0.0) == [36, 42, 49]

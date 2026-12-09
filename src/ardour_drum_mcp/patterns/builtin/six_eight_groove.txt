@@ -1,0 +1,13 @@
+id: six_eight_groove
+style: six_eight
+kind: groove
+bpm: 60-140
+steps_per_beat: 4
+time_sig: 6/8
+bars: 1
+tags: 6/8, mid_tempo, ride, triplet_feel
+# bpm counts quarter notes, like Ardour's tempo display; one 6/8 bar is 3 quarters (6 eighths).
+description: 6/8 rock-waltz feel - kicks on 1 and 3 (8ths), snare on 4, ride on every 8th
+K: x...x.|......
+S: ......|X.....
+R: x.x.x.|x.x.x.

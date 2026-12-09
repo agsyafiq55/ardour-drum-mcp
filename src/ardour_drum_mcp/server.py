@@ -247,6 +247,7 @@ def build_server(
         seed: int = 0,
         humanize: Annotated[int, Field(ge=0, le=40)] = 6,
         kit: str | None = None,
+        flat_kick: bool = False,
     ) -> str:
         """Build a drum part from a list of sections and preview it; write=True puts it in Ardour.
 
@@ -255,9 +256,13 @@ def build_server(
         not cross a time-signature change. Gaps between sections stay silent.
         Always preview (write=False) and get the user's OK before write=True.
         Writing creates one MIDI region per section on `track` (created if missing).
-        seed changes humanize and tie-breaks between equally good patterns;
-        humanize is the +/- velocity spread; kit is a kit name or path (default
-        from DRUM_KIT)."""
+        seed changes humanize and tie-breaks between equally good patterns.
+        humanize is how played it sounds: 0 = exactly on the grid; 6 (default) =
+        accents on beats and phrase starts, fills that grow, softer fast runs,
+        weak-hand/second-foot strokes, and slow per-limb drift in velocity and
+        timing (about +/-2-4 ms); higher = looser. flat_kick=True keeps kick
+        velocity steady (modern, triggered sound). kit is a kit name or path
+        (default from DRUM_KIT)."""
         lib = get_library()
         _check_specs(sections, lib)
         kit_map = _resolve_kit(kit) if kit else state["kit"]
@@ -265,8 +270,9 @@ def build_server(
         try:
             async with make_client() as client:
                 song = await client.song_info(density=False)
-                plan = _plan(sections, song, lib, kit_map, seed, humanize)
+                plan = _plan(sections, song, lib, kit_map, seed, humanize, flat_kick)
                 lines = _preview_lines(plan, song, kit_map, state["kit_note"])
+                lines.insert(2, _humanize_line(humanize, flat_kick))
                 if write:
                     lines += await _write(client, plan, song, track)
                 lines += [f"Warning: {w}" for w in client.warnings]
@@ -319,6 +325,7 @@ def _plan(
     kit: KitMap,
     seed: int,
     humanize: int,
+    flat_kick: bool = False,
 ) -> list[_Planned]:
     rng = random.Random(seed)
     picked: dict[tuple, Grid] = {}  # same style + tempo + meter -> same pattern within a call
@@ -378,6 +385,7 @@ def _plan(
         raise ToolError("Can't generate:\n" + "\n".join(f"- {e}" for e in errors))
 
     length = song_length(song)
+    prev: _Planned | None = None
     for item in plan:
         if length and item.last_bar > length:
             item.warnings.append(f"runs past the end of the song (bar {length})")
@@ -388,7 +396,11 @@ def _plan(
             bars=item.spec.bars,
             crash_first=item.spec.crash_first,
             fill_last_bar=fill is not None,
+            after_fill=prev is not None
+            and prev.fill is not None
+            and prev.last_bar + 1 == item.spec.start_bar,
         )
+        prev = item
         item.notes = render_sections(
             [request],
             lambda _r, g=groove: g,
@@ -397,8 +409,17 @@ def _plan(
             item.ts,
             seed=seed + item.index,
             humanize=humanize,
+            bpm=item.bpm,
+            flat_kick=flat_kick,
         )
     return plan
+
+
+def _humanize_line(humanize: int, flat_kick: bool) -> str:
+    if humanize <= 0:
+        return "Humanize: off (exactly on the grid, grid velocities)"
+    kick = ", kick velocity flat" if flat_kick else ""
+    return f"Humanize: {humanize} (accents, fill crescendos, per-limb drift in velocity and timing{kick})"
 
 
 def _preview_lines(plan: list[_Planned], song: SongInfo, kit: KitMap, kit_note: str | None) -> list[str]:

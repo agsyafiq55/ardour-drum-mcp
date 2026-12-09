@@ -94,6 +94,7 @@ Then put your drum plugin (e.g. DrumGizmo) on the "AI Drums" track, if it's new,
 **Tips**
 - Add markers (Intro, Verse, Chorus…) in Ardour. Sections follow them, and they're much better than guesses from region edges.
 - Save the session after changing tempo or time signature. The server reads the saved tempo map and warns you if it doesn't match Ardour.
+- Drums are humanized by default: accents on beats and phrase starts, fills that grow into the crash, softer fast runs, and a slow per-limb drift in velocity and timing (a few ms). Ask for "tighter" or "looser" (`humanize`, 0-40, default 6), or a steady modern kick (`flat_kick`). Turn DrumGizmo's own timing humanizer off so the timing isn't humanized twice; it also adds latency.
 
 ## Configuration
 
@@ -132,8 +133,9 @@ R: x.x.|x.x.|x.x.|x.x.
 
 | Meter | Grooves | Fills |
 |---|---|---|
-| 4/4 | traditional, hammer, bomb and gravity blasts, skank beat, d-beat, polka, double bass (16ths, triplets), half time | snare 16ths, tom run, half blast, 32nd snare build |
-| 3/4 | traditional, hammer and bomb blasts, skank beat, polka, double bass, waltz half time | snare 16ths, tom run, half blast |
+| 4/4 | traditional (ride, crash, bell, china accent), euro, hammer, bomb and gravity blasts, skank beat (ride, crash), d-beat, polka, double bass (16ths, triplets), gallop, half time (crash, doom floor tom) | snare 16ths, tom run, half blast, 32nd snare build, 16th-triplet tom run, snare-tom pairs, unison stabs |
+| 3/4 | traditional (ride, crash, bell), euro, hammer and bomb blasts, skank beat, polka, double bass, gallop, waltz half time | snare 16ths, tom run, half blast, 16th-triplet tom run |
+| 6/8 | ride groove, double-bass march | |
 
 **Bring your own:** put `.txt` grids or `.mid` files in a folder and add it to `PATTERN_DIRS`. MIDI files are converted to grids automatically. Some packs that work well:
 
@@ -141,6 +143,15 @@ R: x.x.|x.x.|x.x.|x.x.
 - Paid: Omegastation full black metal pack, It Might Get Loud *Black Metal Essentials*, Toontrack *Black Metal MIDI*
 
 Pattern packs keep their own licenses. Don't commit them to this repo.
+
+## Skills (Claude Code)
+
+When you use Claude Code in this repo, two skills load on demand:
+
+- **drum-arrangement**: which groove style fits a tempo and section, fills and crashes, black metal rules, and where to find more patterns (with licenses).
+- **metal-mixing**: balance, EQ, compression and reverb for drums, guitars, bass and harsh vocals, making sections stand out, master bus and loudness, and which Ardour plugins to use. It knows what Ardour's MCP can't do (automation, sidechain routing) and tells you what to set by hand.
+
+Call them directly with `/drum-arrangement` or `/metal-mixing`, or just ask ("how should I EQ these screams?").
 
 ## Known limitations
 

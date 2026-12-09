@@ -138,3 +138,6 @@ class SectionRequest:
     crash_first: bool = True
     fill_last_bar: bool = False
     fill_id: str | None = None     # specific fill pattern; None = pick one
+    # The previous section ended with a fill right before this one. Set by callers
+    # that render sections one at a time; render_sections also works it out itself.
+    after_fill: bool = False
