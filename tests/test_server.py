@@ -262,6 +262,21 @@ async def test_section_after_a_fill_starts_with_crash_only(server, fake):
     assert downbeats[2] == [gm_kick, gm_crash, gm_ride]  # gap before it: no fill, ride stays
 
 
+async def test_humanize_settings_in_preview_and_flat_kick(server, fake):
+    section = [{"start_bar": 22, "bars": 2, "pattern_id": "trad_blast_ride"}]
+    err, text = await call(server, "generate_drums", sections=section)
+    assert not err and "Humanize: 6 (" in text and "kick velocity flat" not in text
+    err, text = await call(server, "generate_drums", sections=section, humanize=0)
+    assert "Humanize: off" in text
+
+    err, text = await call(server, "generate_drums", sections=section, flat_kick=True, write=True)
+    assert not err and "kick velocity flat" in text
+    kicks = [n for n in fake.writes[-1]["notes"] if n.pitch == 36]
+    assert kicks and {n.velocity for n in kicks} <= {100, 124}  # grid kick, crash kick
+    starts = [n.start_beats for n in fake.writes[-1]["notes"]]
+    assert any(s != round(s * 4) / 4 for s in starts)  # timing is humanized
+
+
 async def test_write_to_existing_track_mentions_old_regions(server, fake):
     err, text = await call(
         server,

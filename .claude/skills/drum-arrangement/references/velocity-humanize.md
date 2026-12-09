@@ -4,11 +4,27 @@ How to make programmed drums sound played, and how the engine should humanize. R
 
 Labels: [C] consensus, [D] sources disagree, [O] one source, [S] measured in a study, [I] our inference, [L] learned in our own session.
 
-## What the engine does today
+## What the engine does (`engine/humanize.py`)
 
-- Cell velocities: `x` = 100, `X` = 124, `g` = 50 (`models.py`).
-- `generate_drums(humanize=6)`: adds uniform random ±6 to every note's velocity, independently per note. **No timing changes**, no accent profile, no per-limb behaviour.
-- The research below says uniform, independent noise is the weakest kind of humanization (see "Timing"). The planned upgrade is in `docs/roadmap.md` §2.
+`generate_drums(humanize=N, flat_kick=False)`; grid cells are `x` = 100, `X` = 124, `g` = 50.
+
+| `humanize` | Result |
+|---|---|
+| 0 | exactly on the grid, grid velocities (for testing or a deliberately mechanical part) |
+| 6 (default) | the full model below at the session's measured amounts |
+| 10-20 | looser: more drift in velocity and timing; accents stay the same |
+| 40 | maximum; timing is still capped at 10% of a step |
+
+What the default does:
+- **Accents:** cymbals +4 on the beat, -4 on the "&", -7 on 16ths; drums +2/0/-2. +3 on each bar's first beat, +6 on the first beat of every 4-bar phrase.
+- **Fills:** -10 at the start rising to +8 at the end (crescendo into the crash). After a fill, the next downbeat is crash + kick only.
+- **Fast runs:** snare, toms and kick lose 2-8 velocity when strokes on that drum are closer than 170 / 125 / 85 ms.
+- **Alternation:** every second stroke of a fast run is the weaker hand (-4); every second kick is the second foot (-4).
+- **Floors:** ride bell and china ≥ 110; ghost notes ≤ 75.
+- **Drift:** each limb's velocity and timing follow a slow random walk (correlated hit to hit) plus small jitter. Timing spread: kick ~2 ms, snare ~3, toms ~3.5, cymbals ~4; capped at 10% of a step; never outside the section.
+- **`flat_kick=True`:** kick velocity stays exactly on the grid (modern, triggered sound). Kick timing is still humanized.
+
+Choosing: raw/organic black metal → default; modern/polished → `flat_kick=True`; the user says it sounds sloppy → lower (3-4); robotic → 8-12. Check the user's kit/DrumGizmo timing humanizer is off (see below).
 
 ## Velocity
 

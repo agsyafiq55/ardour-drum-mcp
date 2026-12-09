@@ -94,6 +94,7 @@ Then put your drum plugin (e.g. DrumGizmo) on the "AI Drums" track, if it's new,
 **Tips**
 - Add markers (Intro, Verse, Chorus…) in Ardour. Sections follow them, and they're much better than guesses from region edges.
 - Save the session after changing tempo or time signature. The server reads the saved tempo map and warns you if it doesn't match Ardour.
+- Drums are humanized by default: accents on beats and phrase starts, fills that grow into the crash, softer fast runs, and a slow per-limb drift in velocity and timing (a few ms). Ask for "tighter" or "looser" (`humanize`, 0-40, default 6), or a steady modern kick (`flat_kick`). Turn DrumGizmo's own timing humanizer off so the timing isn't humanized twice; it also adds latency.
 
 ## Configuration
 

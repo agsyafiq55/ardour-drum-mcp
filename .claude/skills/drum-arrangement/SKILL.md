@@ -13,7 +13,7 @@ Claude makes the musical decisions; the server turns them into exact-timed notes
 2. Name the **intensity** of each section (low / mid / high / peak) from density, tempo and where it sits in the song. See `references/arrangement.md`.
 3. Map intensity + tempo + meter to a **style** with `references/styles.md`, then pick a grid with `list_patterns(style=..., bpm=..., time_sig=...)` and `get_pattern`. Prefer one groove per section and a variation (bell, china, 2-bar turn) for the second half rather than a new style.
 4. Fills: last bar before a real change only (`fill_last_bar=True`), crash on the next downbeat (`crash_first=True`). Never a fill that cuts into the middle of a blast bar.
-5. `generate_drums(write=False)` and show the preview as a table: section, bars, style, pattern id, fill. Write only after the user confirms.
+5. `generate_drums(write=False)` and show the preview as a table: section, bars, style, pattern id, fill. Default `humanize=6`; `flat_kick=True` for a modern/polished record. Write only after the user confirms.
 6. Read back after writing (note counts per region) and report.
 
 ## Hard rules

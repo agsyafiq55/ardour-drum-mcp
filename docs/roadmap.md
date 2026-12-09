@@ -21,12 +21,7 @@ What to add to this server, based on the first real editing session ([session-le
 
 - **Playability checker in the engine** (`engine/playability.py`): limbs and speed limits (2 hands, 2 feet, ~90 ms per hand stroke, ~85 ms between kicks), with "after a fill, crash only on the downbeat". `generate_drums` refuses or repairs anything unplayable.
 - **Humanize statistics from the Groove MIDI Dataset** (CC BY 4.0, no metal but real drummers): per-limb timing and velocity spread to drive humanize. Ship derived numbers only, credited in the README. See [pattern-sources.md](../.claude/skills/drum-arrangement/references/pattern-sources.md).
-- **Humanize in the engine** (research and numbers: [velocity-humanize.md](../.claude/skills/drum-arrangement/references/velocity-humanize.md)). Today `humanize` is uniform random ±N velocity per note and no timing; listeners prefer correlated fluctuations over that kind of white noise. Replace it with:
-  - an accent profile: phrase-start and on-beat accents, off-beat cymbals softer, fills crescendo into the crash
-  - hand/foot alternation (lead limb a few velocity steps louder; flat kick as an option for a modern sound)
-  - a speed-dependent drop on fast snare/kick runs (like DrumGizmo's velocity attack/release), with a ~110 floor on ride bell and china
-  - per-limb timing as a slow random walk (AR(1)) plus small jitter: kick ±2 ms, snare ±3, toms ±3.5, cymbals ±4, capped at ~10-15% of the step
-  - deterministic with `seed`; flams excluded. Expose it on `generate_drums`, plus a `humanize_region` tool for existing parts.
+- **Humanize in the engine:** done (`engine/humanize.py`: accents, fill crescendo, speed-dependent dynamics, limb alternation, correlated per-limb velocity/timing drift, `flat_kick`). Still to do: a `humanize_region` tool for existing parts, flams once the grid has a flam cell, and tuning the constants by ear on real sessions.
 - **Fill generators instead of fixed fill grids:** tom cascade, 16th-triplet runs, snare builds, unison stabs, flams, choked crash, "big flam ending", "build from silence". Parameterised by length, density and intensity, all passing the playability check.
 - **Section rules / style presets:** for example "verse = blast, one cymbal colour per half, crash only on the first downbeat, no split-bar fills", or "chorus = no continuous double bass". Then Claude can ask for a section by intent.
 - **Edit an existing drum part** (`vary_drums`): read the user's own loops, keep their riff-synced hits, and add fills, crash landings and dynamics per section. This was most of the work in the session.
