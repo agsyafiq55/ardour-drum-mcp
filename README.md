@@ -143,6 +143,15 @@ R: x.x.|x.x.|x.x.|x.x.
 
 Pattern packs keep their own licenses. Don't commit them to this repo.
 
+## Skills (Claude Code)
+
+When you use Claude Code in this repo, two skills load on demand:
+
+- **drum-arrangement**: which groove style fits a tempo and section, fills and crashes, black metal rules, and where to find more patterns (with licenses).
+- **metal-mixing**: balance, EQ, compression and reverb for drums, guitars, bass and harsh vocals, making sections stand out, master bus and loudness, and which Ardour plugins to use. It knows what Ardour's MCP can't do (automation, sidechain routing) and tells you what to set by hand.
+
+Call them directly with `/drum-arrangement` or `/metal-mixing`, or just ask ("how should I EQ these screams?").
+
 ## Known limitations
 
 - The tempo map comes from the **saved** session file (Ardour's MCP server doesn't expose it), so save after tempo changes.

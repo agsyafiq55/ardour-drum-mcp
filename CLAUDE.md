@@ -31,6 +31,7 @@ Local MCP server (Python, `mcp` 2.x `MCPServer` + `mido`) that generates MIDI dr
 - Every generated or edited drum part must pass the playability check (2 hands, 2 feet, human speeds)
 - When the user flags one problem, change only that one
 - Details: `docs/session-learnings.md`; planned work: `docs/roadmap.md`
+- Genre and mix knowledge lives in skills: `.claude/skills/drum-arrangement` (styles, arrangement, black metal, pattern sources) and `.claude/skills/metal-mixing` (EQ/dynamics per instrument, sections, master bus, Ardour plugins). Update them, not this file, when we learn something musical
 
 ## Pattern library
 - Text grids (`docs/grid-format.md`); user `.mid` packs are converted to grids

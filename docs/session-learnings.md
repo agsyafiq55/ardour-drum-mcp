@@ -16,13 +16,7 @@ Notes from the first long session using this server and Ardour's own MCP server.
 
 ## Drum-writing lessons
 
-The test session was a project of a black metal song, so some of these are genre-specific.
-
-- Drums must be **playable by a human**: no 32nd-note kick bursts, no kick-doubled 32nd rolls. 16th double bass at 130-160 bpm is fine, but not as a constant layer under choruses.
-- **Verses stay blast beats with the cymbal on every 8th** (with the kick). Use one cymbal colour per half verse (hi-hat, then ride bell), not a new cymbal every 4 bars, and no half-time cymbal patterns over a blast.
-- **No fills that cut into the middle of a blast bar.** A full-bar fill at a real transition is fine.
-- After a fill, the next downbeat gets **a crash only** (one hand is still coming off the toms).
-- Velocity matters with sampled kits: a ride bell at velocity ~90 triggers DrumGizmo's soft samples and sounds weak. Accents need 110-127.
+The test session was a project of a black metal song. Its drum lessons (playability, blasts with one cymbal colour per half verse, no fills cutting into a blast bar, crash only after a fill, accent velocities for sampled kits) now live in the drum-arrangement skill: [black-metal.md](../.claude/skills/drum-arrangement/references/black-metal.md) and [arrangement.md](../.claude/skills/drum-arrangement/references/arrangement.md).
 
 ## Ardour MCP behaviour we had to work around
 
@@ -42,7 +36,7 @@ All verified on Ardour 9.8. The short list for coding is in [CLAUDE.md](../CLAUD
 
 - **Can:** set faders and pans, add plugins, set plugin parameters by label (with read-back), add buses and aux sends, set static region gain.
 - **Can't:** draw automation, region fades or sidechain routing. Two attempts at drum "emphasis" by splitting the guitars and stepping their gain down sounded obvious. Moment-by-moment volume changes belong in Ardour's automation lanes. A stepped fade-out had the same problem. A Master-bus fader automation line does it properly.
-- The **master chain decides punch.** A master compressor with a fast attack and a limiter with a 25 ms release flattened the kick and caused audible pumping ("helicopter" guitars) under 16th double bass. Slower attack and release on the master did more for the drums than any kick EQ.
+- The **master chain decides punch.** A fast-attack master compressor and a 25 ms limiter release made the guitars pump under 16th double bass. The details and the rules that follow are in the metal-mixing skill: [master-bus.md](../.claude/skills/metal-mixing/references/master-bus.md).
 
 ## Working on someone's song: process rules we settled on
 
