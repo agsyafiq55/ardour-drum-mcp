@@ -5,6 +5,20 @@ All notable changes to this project are documented here. Versions follow
 [release-please](https://github.com/googleapis/release-please) from
 [Conventional Commit](https://www.conventionalcommits.org/) messages.
 
+## [0.2.0](https://github.com/agsyafiq55/ardour-drum-mcp/compare/v0.1.0...v0.2.0) (2026-12-09)
+
+
+### Features
+
+* add euro blast, gallop, 6/8 and new fill patterns ([b093cdf](https://github.com/agsyafiq55/ardour-drum-mcp/commit/b093cdf70f002caba2258f449964550e171b8c64))
+* humanize drums with accents, fill crescendos and per-limb drift ([18997ac](https://github.com/agsyafiq55/ardour-drum-mcp/commit/18997ace44f32e2c1c95c514a739543a3d0029cf))
+* metal drum patterns, drum-arrangement and metal-mixing skills ([95d3412](https://github.com/agsyafiq55/ardour-drum-mcp/commit/95d3412f34719c81e0e030107b0f7a1808329f17))
+
+
+### Bug Fixes
+
+* play only the crash and kick on the downbeat after a fill ([63d46c4](https://github.com/agsyafiq55/ardour-drum-mcp/commit/63d46c45b8dedfb57c1ffd20df54ebaf0ad35f7c))
+
 ## 0.1.0 (2026-12-08)
 
 First release.
