@@ -243,6 +243,25 @@ async def test_write_one_region_per_section(server, fake):
     assert "region bars 1-8 (3/4)" in text and "region bars 22-29 (4/4)" in text
 
 
+async def test_section_after_a_fill_starts_with_crash_only(server, fake):
+    err, text = await call(
+        server,
+        "generate_drums",
+        sections=[
+            {"start_bar": 22, "bars": 4, "pattern_id": "trad_blast_ride", "fill_last_bar": True},
+            {"start_bar": 26, "bars": 4, "pattern_id": "trad_blast_ride"},
+            {"start_bar": 31, "bars": 2, "pattern_id": "trad_blast_ride"},
+        ],
+        write=True,
+        humanize=0,
+    )
+    assert not err, text
+    downbeats = [sorted(n.pitch for n in w["notes"] if n.start_beats == 0) for w in fake.writes]
+    gm_kick, gm_crash, gm_ride = 36, 49, 51
+    assert downbeats[1] == [gm_kick, gm_crash]  # right after the fill: no ride
+    assert downbeats[2] == [gm_kick, gm_crash, gm_ride]  # gap before it: no fill, ride stays
+
+
 async def test_write_to_existing_track_mentions_old_regions(server, fake):
     err, text = await call(
         server,

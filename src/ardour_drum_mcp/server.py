@@ -378,6 +378,7 @@ def _plan(
         raise ToolError("Can't generate:\n" + "\n".join(f"- {e}" for e in errors))
 
     length = song_length(song)
+    prev: _Planned | None = None
     for item in plan:
         if length and item.last_bar > length:
             item.warnings.append(f"runs past the end of the song (bar {length})")
@@ -388,7 +389,11 @@ def _plan(
             bars=item.spec.bars,
             crash_first=item.spec.crash_first,
             fill_last_bar=fill is not None,
+            after_fill=prev is not None
+            and prev.fill is not None
+            and prev.last_bar + 1 == item.spec.start_bar,
         )
+        prev = item
         item.notes = render_sections(
             [request],
             lambda _r, g=groove: g,

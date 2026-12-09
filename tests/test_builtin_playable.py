@@ -119,3 +119,32 @@ def test_checker_catches_unplayable():
     assert min_hand_gap_ms(roll, 200) == pytest.approx(75.0)
     kicks = parse_grid("id: k\nstyle: k\nbpm: 200\nK: " + "x" * 16 + "\n")
     assert min_kick_gap_ms(kicks, 200) == pytest.approx(75.0)
+
+
+FILLS = [g for g in BUILTINS if g.kind == "fill"]
+
+
+def fill_into_crash_gap_ms(fill: Grid, bpm: float) -> float:
+    """Gap for the hand that has to reach the crash on the next downbeat.
+
+    After a fill the engine plays only crash + kick on that downbeat (one hand),
+    so the hand that rested longest goes to the crash.
+    """
+    step_ms = 60000.0 / bpm / fill.steps_per_beat
+    last = [float("-inf"), float("-inf")]
+    for i in range(fill.steps):
+        count = len(_hits(fill, HAND_LANES, i))
+        for hand in sorted(range(2), key=lambda h: last[h])[:count]:
+            last[hand] = i * step_ms
+    return fill.steps * step_ms - min(last)
+
+
+@pytest.mark.parametrize("fill", FILLS, ids=[g.id for g in FILLS])
+def test_fill_into_crash_is_playable(fill: Grid):
+    limit = LOOSE_HAND_MIN_MS if fill.id in EXCEPTIONS else HAND_MIN_MS
+    gap = fill_into_crash_gap_ms(fill, fill.bpm_max)
+    assert gap >= limit, f"{fill.id}: {gap:.0f} ms to reach the crash at {fill.bpm_max} bpm"
+    kicks = [i for i, cell in enumerate(fill.lanes.get("K", "")) if cell != "."]
+    if kicks:  # the crash comes with a kick on the downbeat
+        kick_gap = (fill.steps - kicks[-1]) * 60000.0 / fill.bpm_max / fill.steps_per_beat
+        assert kick_gap >= (LOOSE_KICK_MIN_MS if fill.id in EXCEPTIONS else KICK_MIN_MS)

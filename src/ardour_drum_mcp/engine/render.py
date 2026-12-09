@@ -10,6 +10,10 @@ from ..kits.loader import KitMap
 from ..models import CELL_VELOCITY, LANES, Grid, Note, SectionRequest, TimeSig
 
 ACCENT_VELOCITY = CELL_VELOCITY["X"]
+# Lanes played with the hands; the rest (K, P) are feet.
+HAND_LANES = frozenset({"S", "H", "O", "R", "B", "C", "C2", "X", "T1", "T2", "F1", "F2"})
+# Which hand hit survives on the downbeat after a fill when there is no crash.
+_AFTER_FILL_PRIORITY = ("C", "C2", "X", "R", "B", "H", "O", "S", "T1", "T2", "F1", "F2")
 _LANE_ORDER = {lane: i for i, lane in enumerate(LANES)}
 # Positions are rounded so float noise (0.30000000000000004) can't defeat dedup.
 _PRECISION = 6
@@ -63,6 +67,17 @@ def _grid_hits(
                     _Hit(round(bar_start + offset, _PRECISION), lane, CELL_VELOCITY[cell], length)
                 )
     return hits
+
+
+def _one_hand_on_downbeat(hits: list[_Hit], downbeat: float, crash: bool) -> list[_Hit]:
+    """After a fill one hand is still coming off the drums, so the next downbeat
+    gets one hand hit: the crash if there is one (added by the caller), otherwise
+    the groove's most important hand hit. Feet are left alone."""
+    on_beat = [h for h in hits if h.start == downbeat and h.lane in HAND_LANES]
+    keep: _Hit | None = None
+    if not crash and on_beat:
+        keep = min(on_beat, key=lambda h: _AFTER_FILL_PRIORITY.index(h.lane))
+    return [h for h in hits if h.start != downbeat or h.lane not in HAND_LANES or h is keep]
 
 
 def _merge_hits(hits: list[_Hit]) -> list[_Hit]:
@@ -127,6 +142,7 @@ def render_sections(
     """Render a whole song. Bar 1 starts at beat 0."""
     bar_beats = time_sig.beats_per_bar
     hits: list[_Hit] = []
+    fill_ends: set[float] = set()
 
     for req in requests:
         if req.bars <= 0:
@@ -137,15 +153,20 @@ def render_sections(
 
         fill_bars = min(fill.bars, req.bars) if fill else 0
         groove_bars = req.bars - fill_bars
+        section: list[_Hit] = []
         if groove_bars:
-            hits += _grid_hits(groove, start, groove_bars, bar_beats)
+            section += _grid_hits(groove, start, groove_bars, bar_beats)
         if fill:
-            hits += _grid_hits(fill, start + groove_bars * bar_beats, fill_bars, bar_beats)
+            section += _grid_hits(fill, start + groove_bars * bar_beats, fill_bars, bar_beats)
+            fill_ends.add(round(start + req.bars * bar_beats, _PRECISION))
 
+        if req.after_fill or round(start, _PRECISION) in fill_ends:
+            section = _one_hand_on_downbeat(section, round(start, _PRECISION), req.crash_first)
         if req.crash_first:
             length = note_length(groove if groove_bars else fill)
-            hits.append(_Hit(round(start, _PRECISION), "C", ACCENT_VELOCITY, length))
-            hits.append(_Hit(round(start, _PRECISION), "K", ACCENT_VELOCITY, length))
+            section.append(_Hit(round(start, _PRECISION), "C", ACCENT_VELOCITY, length))
+            section.append(_Hit(round(start, _PRECISION), "K", ACCENT_VELOCITY, length))
+        hits += section
 
     # Kick alternation and humanize run over the whole song in time order, so
     # feet keep alternating across section boundaries and a seed is reproducible.
