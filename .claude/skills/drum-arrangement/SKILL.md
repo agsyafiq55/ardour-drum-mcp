@@ -30,6 +30,7 @@ Claude makes the musical decisions; the server turns them into exact-timed notes
 |---|---|
 | Choosing a style for a tempo / feel, or the user names a beat ("blast", "d-beat", "gallop") | `references/styles.md` |
 | Laying out a whole song: intensity curve, where fills and crashes go, contrast before a drop | `references/arrangement.md` |
+| Setting velocities, accents, ghost notes, the `humanize` value, or the part sounds robotic / too even | `references/velocity-humanize.md` |
 | The song is black metal (or the user says raw / atmospheric / second-wave) | `references/black-metal.md` |
 | The user wants more or different patterns, or asks about MIDI packs and licenses | `references/pattern-sources.md` |
 | Grid syntax for writing a new pattern | `docs/grid-format.md` |

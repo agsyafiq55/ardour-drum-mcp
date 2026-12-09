@@ -38,5 +38,5 @@ Plot it as a curve before choosing patterns. A song that is "high" everywhere ha
 ## 5. Dynamics with a sampled kit
 
 - Velocity picks the sample layer: accents 110-127, normal ~100, ghosts ~50. Ride bell and china below ~110 often trigger weak samples.
-- Keep kick velocity flat in loud sections (consistent with mix advice: reinforced kicks sound steadier); use velocity drops only in quiet parts.
-- Humanize lightly (`humanize=` on `generate_drums`) for a played feel: per-limb timing of a few ms, not random velocity swings.
+- Kick velocity: flat in loud sections for a modern, sample-steady sound; varied (lead vs second foot, phrase accents) for an organic one. Ask the user which.
+- Humanize lightly (`humanize=` on `generate_drums`); accents, alternation and phrase shape matter more than random spread. Details and numbers: `velocity-humanize.md`.
