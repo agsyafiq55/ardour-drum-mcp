@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ardour-drum-mcp"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local MCP server that generates MIDI drum parts for Ardour"
 license = "MIT"
 readme = "README.md"
