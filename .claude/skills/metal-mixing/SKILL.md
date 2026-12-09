@@ -10,7 +10,7 @@ Advice is backed by the reference files below (numbers from engineers' articles 
 ## Workflow
 
 1. **Measure first.** `tracks_list`, `track_get_info` (plugins, sends), `track_get_fader`, and `plugin_get_description` for each plugin. Note the current values.
-2. **Snapshot before changing:** `session_store_mixer_scene` (recall with `session_recall_mixer_scene` for A/B or rollback) and log the old values in the chat.
+2. **Snapshot before changing**, always log the old values in the chat. Mixer scenes help with A/B and rollback, but `session_store_mixer_scene(index)` **overwrites** whatever is in that slot and nothing lists which slots are used. So: ask the user once which slot is free for AI snapshots, use only that slot for the whole session, say which slot you wrote, and never store to any other index. If they don't want a slot used, the logged values are the rollback.
 3. **Diagnose in words** before touching anything: what's masking what, in which section, which frequency range. Ask the user which reference record or "raw vs polished" they want if unclear.
 4. **Propose** a short list (track, plugin, parameter, old → new, why). Apply only after the user agrees.
 5. **Apply by name:** find plugins by name in the re-read chain (insert positions aren't reliable, especially on the Master bus), get parameter ids from `plugin_get_description`, set with `plugin_set_parameter_by_control_value`.

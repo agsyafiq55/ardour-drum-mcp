@@ -24,5 +24,5 @@ Rules that follow [I]:
 ## Ardour specifics
 
 - `plugin_add_*` position isn't reliable on the Master bus: add, then re-read the chain with `track_get_info` and address plugins by name, reordering with `plugin_reorder` if needed.
-- Store a mixer scene before changing the master (`session_store_mixer_scene`).
+- Before changing the master, log the old values and store a mixer scene **only in the slot the user set aside for AI snapshots** (`session_store_mixer_scene` overwrites the slot; see SKILL.md step 2).
 - Plugins for each stage: see `ardour-plugins.md`.
