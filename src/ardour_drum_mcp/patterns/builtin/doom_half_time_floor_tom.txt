@@ -1,0 +1,12 @@
+id: doom_half_time_floor_tom
+style: half_time
+kind: groove
+bpm: 50-100
+steps_per_beat: 4
+time_sig: 4/4
+bars: 1
+tags: half_time, slow, doom, toms, tribal
+description: Slow doom half-time with the floor tom on 8ths instead of a cymbal - kick on 1 and the & of 2, snare on 3
+K: x...|..x.|....|....
+S: ....|....|X...|....
+F1: X.x.|x.x.|x.x.|x.x.

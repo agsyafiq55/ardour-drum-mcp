@@ -1,0 +1,13 @@
+id: trad_blast_china_accent
+style: traditional_blast
+kind: groove
+bpm: 160-240
+steps_per_beat: 4
+time_sig: 4/4
+bars: 2
+tags: blast, fast, ride, china, two_bar, variation
+description: Two-bar ride trad blast with an accented china on beat 1 of each bar instead of the ride
+K: x.x.|x.x.|x.x.|x.x.|x.x.|x.x.|x.x.|x.x.
+S: .x.x|.x.x|.x.x|.x.x|.x.x|.x.x|.x.x|.x.x
+R: ..x.|x.x.|x.x.|x.x.|..x.|x.x.|x.x.|x.x.
+X: X...|....|....|....|X...|....|....|....

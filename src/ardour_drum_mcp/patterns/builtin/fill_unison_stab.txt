@@ -1,0 +1,13 @@
+id: fill_unison_stab
+style: fill
+kind: fill
+bpm: 100-240
+steps_per_beat: 4
+time_sig: 4/4
+bars: 1
+tags: fill, unison, stop, china, accents
+# Groups of 3+3+4+2+2+2 16ths; meant to hit with the guitars on a riff break.
+description: Stop-time unison stabs - kick, snare and china together in a 3-3-4-2-2-2 grouping, rests in between
+K: X..X|..X.|..X.|X.X.
+S: X..X|..X.|..X.|X.X.
+X: X..X|..X.|..X.|X.X.

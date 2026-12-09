@@ -132,8 +132,9 @@ R: x.x.|x.x.|x.x.|x.x.
 
 | Meter | Grooves | Fills |
 |---|---|---|
-| 4/4 | traditional, hammer, bomb and gravity blasts, skank beat, d-beat, polka, double bass (16ths, triplets), half time | snare 16ths, tom run, half blast, 32nd snare build |
-| 3/4 | traditional, hammer and bomb blasts, skank beat, polka, double bass, waltz half time | snare 16ths, tom run, half blast |
+| 4/4 | traditional (ride, crash, bell, china accent), euro, hammer, bomb and gravity blasts, skank beat (ride, crash), d-beat, polka, double bass (16ths, triplets), gallop, half time (crash, doom floor tom) | snare 16ths, tom run, half blast, 32nd snare build, 16th-triplet tom run, snare-tom pairs, unison stabs |
+| 3/4 | traditional (ride, crash, bell), euro, hammer and bomb blasts, skank beat, polka, double bass, gallop, waltz half time | snare 16ths, tom run, half blast, 16th-triplet tom run |
+| 6/8 | ride groove, double-bass march | |
 
 **Bring your own:** put `.txt` grids or `.mid` files in a folder and add it to `PATTERN_DIRS`. MIDI files are converted to grids automatically. Some packs that work well:
 

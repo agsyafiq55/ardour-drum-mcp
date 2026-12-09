@@ -21,7 +21,7 @@ C: x...x...x...x...
 | Key | Required | Meaning |
 |---|---|---|
 | `id` | yes | Unique, `snake_case` |
-| `style` | yes | e.g. `traditional_blast`, `hammer_blast`, `bomb_blast`, `skank_beat`, `gravity_blast`, `d_beat`, `polka`, `double_bass`, `half_time`, `fill` |
+| `style` | yes | e.g. `traditional_blast`, `hammer_blast`, `bomb_blast`, `skank_beat`, `gravity_blast`, `euro_blast`, `d_beat`, `polka`, `double_bass`, `gallop`, `six_eight`, `half_time`, `fill` |
 | `kind` | no | `groove` (default) or `fill` |
 | `bpm` | no | Range `min-max` or single number |
 | `steps_per_beat` | no | Cells per quarter note. `4` = 16ths (default), `8` = 32nds, `3`/`6` = triplets |

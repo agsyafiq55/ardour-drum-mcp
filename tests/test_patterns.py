@@ -155,7 +155,7 @@ def test_34_builtins_parse():
     for path in files:
         grid = parse_grid(path.read_text())
         assert grid.time_sig == TimeSig(3, 4)
-        assert all(len(cells) == 12 * grid.bars for cells in grid.lanes.values())
+        assert all(len(cells) == grid.steps_per_beat * 3 * grid.bars for cells in grid.lanes.values())
 
 
 def test_34_covers_required_styles(lib):
@@ -168,7 +168,7 @@ def test_34_covers_required_styles(lib):
 
 
 def test_meters(lib):
-    assert lib.meters() == ["3/4", "4/4"]
+    assert lib.meters() == ["3/4", "4/4", "6/8"]
 
 
 def test_list_time_sig_filter(lib):
@@ -176,7 +176,9 @@ def test_list_time_sig_filter(lib):
     four = lib.list(time_sig=TimeSig(4, 4))
     assert three and all(g.time_sig == TimeSig(3, 4) for g in three)
     assert four and all(g.time_sig == TimeSig(4, 4) for g in four)
-    assert len(three) + len(four) == len(lib)
+    six = lib.list(time_sig="6/8")
+    assert six and all(g.time_sig == TimeSig(6, 8) for g in six)
+    assert len(three) + len(four) + len(six) == len(lib)
     with pytest.raises(ValueError):
         lib.list(time_sig="three")
 

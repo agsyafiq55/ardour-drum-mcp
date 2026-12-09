@@ -1,0 +1,13 @@
+id: six_eight_double_bass
+style: six_eight
+kind: groove
+bpm: 60-140
+steps_per_beat: 4
+time_sig: 6/8
+bars: 1
+tags: 6/8, double_bass, triplet_feel, crash, epic
+description: 6/8 double-bass march - kick on every 8th, snare on 4, crash on 1 and ride on the dotted quarter
+K: x.x.x.|x.x.x.
+S: ......|X.....
+C: X.....|......
+R: ......|x.....

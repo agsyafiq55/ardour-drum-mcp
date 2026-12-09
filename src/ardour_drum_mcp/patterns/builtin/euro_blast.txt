@@ -1,0 +1,12 @@
+id: euro_blast
+style: euro_blast
+kind: groove
+bpm: 160-240
+steps_per_beat: 4
+time_sig: 4/4
+bars: 1
+tags: blast, fast, ride, euro
+description: Euro blast - kick and snare alternate on 16ths like a trad blast, but the ride plays with the snare instead of the kick
+K: x.x.|x.x.|x.x.|x.x.
+S: .x.x|.x.x|.x.x|.x.x
+R: .x.x|.x.x|.x.x|.x.x

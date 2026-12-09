@@ -1,0 +1,13 @@
+id: fill_tom_16th_triplets_34
+style: fill
+kind: fill
+bpm: 80-200
+steps_per_beat: 6
+time_sig: 3/4
+bars: 1
+tags: fill, toms, triplets, 16th_triplets, 3/4
+description: 3/4 16th-triplet run - high tom, mid tom, floor tom one beat each, kick on every beat
+K: x.....|x.....|x.....
+T1: Xxxxxx|......|......
+T2: ......|Xxxxxx|......
+F1: ......|......|XxxxXX
