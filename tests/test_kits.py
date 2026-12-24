@@ -91,3 +91,11 @@ def test_load_kit_xml_path():
     kit = load_kit(str(FIXTURES / "drumgizmo_midimap.xml"))
     assert kit.lane_for(57) == "C2"
     assert kit.lane_for(37) is None  # SnareRest is ignored
+
+
+def test_muldjord_kit_matches_muldjordkit3_midimap():
+    kit = load_kit("muldjord")
+    # China is 52 and the lowest rack tom (Tom3) is 45 in MuldjordKit3's Midimap.xml.
+    assert kit.notes["X"] == [52]
+    assert kit.notes["F1"] == [45]
+    assert kit.notes["F2"] == [41]

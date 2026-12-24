@@ -1,7 +1,6 @@
-# DrumGizmo MuldjordKit.
-# These numbers follow the kit's usual Midimap, but check them against the
-# Midimap XML that ships with your copy of the kit. You can also skip this file
-# and set DRUM_KIT=/path/to/Midimap.xml to load the kit's own map directly.
+# DrumGizmo MuldjordKit3, numbers from the Midimap.xml that ships with the kit.
+# You can also skip this file and set DRUM_KIT=/path/to/Midimap.xml to load a
+# kit's own map directly.
 name = "muldjord"
 
 [notes]
@@ -10,13 +9,16 @@ K = [36, 35]
 S = [38]
 H = [42]
 O = [46]
+# MuldjordKit3 has no hihat pedal sample: 44 is the usual pedal note, silent on
+# this kit, kept so parts still play pedal hits on a kit that has one.
 P = [44]
 R = [51]
 B = [53]
 C = [49]
 C2 = [57]
-X = [54]
+X = [52]
+# Three rack toms and one floor tom: Tom1 48, Tom2 47, Tom3 45, Tom4 (floor) 41.
 T1 = [48]
 T2 = [47]
-F1 = [43]
+F1 = [45]
 F2 = [41]
