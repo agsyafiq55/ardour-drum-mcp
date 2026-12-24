@@ -21,17 +21,29 @@ Local MCP server (Python, `mcp` 2.x `MCPServer` + `mido`) that generates MIDI dr
 - But some copies get their own source with the SAME note IDs: a noteId is only unique per region/source, so never dedupe edits by noteId across regions; check by editing one and re-reading the others
 - No region-delete tool; `session_undo` takes 2 steps per imported region
 - Find regions by track + position, never by name: user edits rename them
-- Fresh state: `session_quick_snapshot` (no switch) writes the current session to a new file. In it, region position is the part after `@` in `length`, routes point to playlists by `audio-playlist` ID, times are `a<superclock>` (5880/sample at 48 kHz) or `b<ticks>` (1920/quarter)
+- In a session file, region position is the part after `@` in `length`, routes point to playlists by `audio-playlist` ID, times are `a<superclock>` (5880/sample at 48 kHz) or `b<ticks>` (1920/quarter)
 - `plugin_add_*` position isn't reliable on the Master bus: re-read the chain and address plugins by name before setting params
 - Every region split adds 64-sample fades, so volume ramps made of many short pieces flutter audibly. Volume changes belong in automation (not available via MCP)
 - `track_set_mute` takes `value`
+
+## Mixing (`mixing/`)
+- `check_mix`: saved session file -> edited private copies -> `ardour9-export` -> measure. Only `apply_mix` and `undo_mix` change the session, and only in a folder with `ai-mix-copy.txt`
+- `ardour9-export` (9.8) exports the session range through Master, nothing else. Its limits, all verified:
+  - MIDI tracks render silent once the session has more than about 10 tracks. So each instrument is rendered alone (`freeze_only`), cached, and swapped in as audio
+  - More than 2 Master channels drops tracks, except with a single source and the Master's panner bypassed. So groups are separate 2-channel renders with other tracks muted
+  - It can crash on exit after writing a complete file: judge by the file's length, not the exit code
+- `id` attributes inside a plugin's state are parameter numbers, not object IDs: never renumber them
+- Freezing runs one at a time (a DrumGizmo kit can need 9 GB); light renders run 3 at a time (about 1.5 GB each)
+- Never save a named snapshot just to read the state (`session_save` with `snapshotName`, `session_quick_snapshot`): Ardour copies every MIDI file in the session each time. A plain `session_save` doesn't
+- Copies share one session name, so the open folder comes from the files Ardour has open (`/proc`), then from `recent`
+- Exports run with a private `XDG_CONFIG_HOME`, or every render lands in the user's recent sessions, which the drum tools read too
 
 ## Working on a user's session
 - Only on a copy; check it's the copy before every write. Measure first, log old values, read back after
 - Every generated or edited drum part must pass the playability check (2 hands, 2 feet, human speeds)
 - When the user flags one problem, change only that one
 - Details: `docs/session-learnings.md`; planned work: `docs/roadmap.md`
-- Genre and mix knowledge lives in skills: `.claude/skills/drum-arrangement` (styles, arrangement, black metal, pattern sources) and `.claude/skills/metal-mixing` (EQ/dynamics per instrument, sections, master bus, Ardour plugins). Update them, not this file, when we learn something musical
+- Drum knowledge lives in `.claude/skills/drum-arrangement`. Mix knowledge lives in `src/ardour_drum_mcp/mixing/guides/` (served by `mixing_guide`; the `metal-mixing` skill only points there). Update those, not this file, when we learn something musical
 
 ## Pattern library
 - Text grids (`docs/grid-format.md`); user `.mid` packs are converted to grids

@@ -4,7 +4,7 @@
 [![CI](https://github.com/agsyafiq55/ardour-drum-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/agsyafiq55/ardour-drum-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/github/license/agsyafiq55/ardour-drum-mcp)](LICENSE)
 
-A local [MCP](https://modelcontextprotocol.io) server that writes MIDI drum parts into [Ardour](https://ardour.org), based on your song's structure. You ask Claude something like *"add black metal drums to this song"*. Claude reads the song, picks a beat for each section, shows you a preview, and writes the drums onto a separate MIDI track.
+A local [MCP](https://modelcontextprotocol.io) server that writes MIDI drum parts into [Ardour](https://ardour.org), based on your song's structure, and [checks and improves the mix](#check-and-improve-a-mix). You ask Claude something like *"add black metal drums to this song"*. Claude reads the song, picks a beat for each section, shows you a preview, and writes the drums onto a separate MIDI track.
 
 Black metal is the first genre with its own patterns and rules. The rest of the code works for any genre.
 
@@ -141,18 +141,41 @@ Put `.txt` grids or `.mid` files in a folder and add it to `PATTERN_DIRS`. The s
 
 Pattern packs keep their own licenses. Don't commit them to this repo.
 
+## Check and improve a mix
+
+Ask for example: *"Check my mix and fix the biggest problems. It should sound close to ~/Music/reference.flac."*
+
+An LLM can't hear audio, so the server renders the song and measures it:
+
+| Tool | What it does |
+|---|---|
+| `check_mix` | Renders the song, or a few bars, and reports loudness, peaks, tone, stereo, buried groups, groups that fight in the same range, and what changed since the last check. It can compare with a reference song. |
+| `mixer_overview` | Lists every fader, pan, send, plugin and setting |
+| `apply_mix` | Previews changes, then makes them. Reads each one back, and puts the whole batch back if one fails. |
+| `undo_mix` | Puts back the last batch of changes |
+| `mixing_guide` | The mixing workflow and advice per instrument, for any MCP app |
+| `mark_mix_copy` | Allows changes in a session folder, once you've said that it's a copy |
+
+Good to know:
+
+- **Work on a copy.** `apply_mix` refuses to change a session until you've confirmed that it's a copy. `check_mix` never changes your session. It reads the last saved version, so save in Ardour first. `apply_mix` saves the copy after each batch.
+- It needs `ardour9-export`, which is installed with Ardour. If it isn't on your PATH, set `ARDOUR_EXPORT_TOOL`, or export the song yourself and pass the file as `audio_file`.
+- The first check is the slowest. Drum plugins are rendered once and kept in `~/.cache/ardour-drum-mcp` until their notes or settings change. Those files can take hundreds of MB.
+- A large DrumGizmo kit can need about 9 GB of free memory during that first render.
+- Measuring finds faults and shows whether a change helped. It can't tell whether a mix is exciting, so listen before you call it done.
+
 ## Skills (Claude Code)
 
 When you use Claude Code in this repo, two skills load on demand:
 
 - `drum-arrangement`: which groove style fits a tempo and section, fills and crashes, black metal rules, and where to find more patterns (with licenses).
-- `metal-mixing`: balance, EQ, compression and reverb for drums, guitars, bass and harsh vocals, making sections stand out, master bus and loudness, and which Ardour plugins to use. It also covers what you have to set by hand because Ardour's MCP can't do it, such as automation and sidechain routing.
+- `metal-mixing`: points Claude to the mixing tools and guides below.
 
 Call them directly with `/drum-arrangement` or `/metal-mixing`, or just ask ("how should I EQ these screams?").
 
 ## Known limitations
 
-- Structure comes from markers and region positions. The server doesn't analyse the audio yet.
+- Song structure comes from markers and region positions, not from the audio.
 - Ardour's MCP server has no "delete region" tool. To remove generated drums, use Undo in Ardour (two steps per region) or delete them by hand.
 - Ardour's MCP can't write automation, so fades and moment-by-moment volume changes should be drawn in Ardour.
 
@@ -173,6 +196,7 @@ src/ardour_drum_mcp/
   engine/        grid parser, note rendering, .mid import
   kits/          drum note maps
   patterns/      pattern library + built-in grids
+  mixing/        rendering, measuring, mixer changes, mixing guides
 scripts/         live smoke test and Ardour tool dump (need Ardour running)
 ```
 

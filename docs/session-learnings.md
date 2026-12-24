@@ -28,7 +28,7 @@ All verified on Ardour 9.8. The short list for coding is in [CLAUDE.md](../CLAUD
 - **Plugin insert position on the Master bus** did not match the requested index (a limiter meant for the end went first). Always re-read the chain and look plugins up by name before setting parameters.
 - **Region splits make tiny dips.** Every split gives both pieces a 64-sample fade, so a volume change built from many short pieces audibly flutters. Splicing is fine for a few cuts, not for volume ramps.
 - **No tools for** deleting regions or tracks, merging regions, region fades, automation, moving the session range, port/sidechain routing, or loading a plugin's internal state (for example DrumGizmo's kit). See [roadmap.md](roadmap.md).
-- **The saved session file goes stale.** `session_quick_snapshot` (without switching) writes the *current* state to a new file, which is the reliable way to read region source offsets. In that file a region's position is the part after `@` in `length` (`<duration>@<position>`), routes point to playlists by `audio-playlist` ID, and times are `a<superclock>` (5880 per sample at 48 kHz) or `b<ticks>` (1920 per quarter).
+- **The saved session file goes stale.** Ask the user to save before reading region source offsets from it. Don't take a snapshot to get the current state: Ardour then copies every MIDI file in the session, each time. In the file a region's position is the part after `@` in `length` (`<duration>@<position>`), routes point to playlists by `audio-playlist` ID, and times are `a<superclock>` (5880 per sample at 48 kHz) or `b<ticks>` (1920 per quarter).
 - **Region names change** whenever the user edits (splits, copies, re-takes). Find regions by position and track, not by name.
 - `track_set_mute` takes `value`, not `muted`, and the new state can take a moment to show up in `track_get_info`.
 
@@ -36,7 +36,7 @@ All verified on Ardour 9.8. The short list for coding is in [CLAUDE.md](../CLAUD
 
 - **Can:** set faders and pans, add plugins, set plugin parameters by label (with read-back), add buses and aux sends, set static region gain.
 - **Can't:** draw automation, region fades or sidechain routing. Two attempts at drum "emphasis" by splitting the guitars and stepping their gain down sounded obvious. Moment-by-moment volume changes belong in Ardour's automation lanes. A stepped fade-out had the same problem. A Master-bus fader automation line does it properly.
-- The **master chain decides punch.** A fast-attack master compressor and a 25 ms limiter release made the guitars pump under 16th double bass. The details and the rules that follow are in the metal-mixing skill: [master-bus.md](../.claude/skills/metal-mixing/references/master-bus.md).
+- The **master chain decides punch.** A fast-attack master compressor and a 25 ms limiter release made the guitars pump under 16th double bass. The details and the rules that follow are in the mixing guides: [master-bus.md](../src/ardour_drum_mcp/mixing/guides/master-bus.md).
 
 ## Working on someone's song: process rules we settled on
 

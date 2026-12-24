@@ -15,7 +15,7 @@ What to add to this server, based on the first real editing session ([session-le
 - **Built-in rollback journal:** every write tool records old values (notes, velocities, gains, plugin params, moved/split regions), plus an `undo_last` tool that replays it.
 - **Session guard:** refuse to write unless the open session matches an allow-list (marker, snapshot name or path), so the original project is never touched by mistake.
 - **Read back after every write** and return a short diff (notes expected vs present, positions, gains) in the tool result.
-- **Fresh session state:** read the tempo map and region offsets from a `session_quick_snapshot` instead of the last saved `.ardour` file. That removes the "save before asking" rule. Delete the snapshot afterwards.
+- **Fresh session state:** the tempo map and region offsets come from the last saved `.ardour` file. Don't use a named or quick snapshot to get newer state: Ardour copies every MIDI file in the session each time. Warn when the open session differs from the file, as `check_mix` does for faders.
 
 ## 2. Better drums
 
@@ -45,10 +45,13 @@ What to add to this server, based on the first real editing session ([session-le
 - **Structure from audio + regions:** suggest section markers where instruments enter or stop (this worked well done by hand).
 - **Meter/tempo checks:** warn when the saved tempo map disagrees with Ardour's live positions (exists) and when tracks run past the session end marker.
 
-## 4. Mixing helpers (optional, keep small)
+## 4. Mixing
 
-- `set_plugin_params(track, plugin_name, {label: value})` with read-back. Looking plugins up by name avoids Ardour's insert-position surprise. The metal-mixing skill ([ardour-plugins.md](../.claude/skills/metal-mixing/references/ardour-plugins.md)) already describes the manual version of this.
-- `mix_snapshot` / `mix_restore`: faders, pans and plugin params, as a quick A/B and rollback.
+Done: `check_mix`, `mixer_overview`, `apply_mix`, `undo_mix` and `mixing_guide` (see the [README](../README.md#check-and-improve-a-mix)). Next:
+
+- **Automation** (fader rides, section lifts, fades). Ardour's MCP can't write it, but Ardour's own Lua scripts can (`s_fader_automation.lua` and `s_plugin_automation.lua` ship with it). Generate a script the user runs once.
+- **Pumping check:** measure how much the guitars dip on each kick in fast double-bass parts.
+- **Buses and sends** in `apply_mix`, so a reverb or parallel bus doesn't need Ardour's own MCP server.
 - Clean audio edits that are safe through MCP: remove silence between phrases (split + move to a muted holding track), short fade-outs at chopped region ends. Leave volume ramps and emphasis to automation.
 
 ## 5. Tests and docs
@@ -71,6 +74,7 @@ These blocked or complicated real work; the workarounds are in [session-learning
 | Port connections and sidechain inputs | Can't route a new drum track like the others, or set up sidechain ducking |
 | Plugin state (e.g. load a DrumGizmo kit) | A new track can't get a working kit |
 | Region mute, region layer/opacity | Needed for non-destructive alternatives |
+| Bug: `ardour9-export` renders MIDI tracks silent in sessions with more than about 10 tracks | Drums went missing from headless renders |
 | Bug: region length computed at session-start tempo | New regions came out the wrong length |
 | Bug: source offset ignored in `midi_note_import_json_into_region` and `midi_note_edit` `deltaBeats` | Notes landed 8 bars early in split regions |
 | Bug: `plugin_add_*` position on the Master bus | The plugin landed at a different index than requested |
