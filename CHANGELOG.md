@@ -5,6 +5,14 @@ All notable changes to this project are documented here. Versions follow
 [release-please](https://github.com/googleapis/release-please) from
 [Conventional Commit](https://www.conventionalcommits.org/) messages.
 
+## [0.2.1](https://github.com/agsyafiq55/ardour-drum-mcp/compare/v0.2.0...v0.2.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* match muldjord kit notes to MuldjordKit3's midimap ([17eb7fc](https://github.com/agsyafiq55/ardour-drum-mcp/commit/17eb7fc62da1304d1b5043de2a188215db289dc4))
+* match muldjord kit notes to MuldjordKit3's midimap ([51672f3](https://github.com/agsyafiq55/ardour-drum-mcp/commit/51672f36db7628de3b342c950fb5e991e49e8513))
+
 ## [0.2.0](https://github.com/agsyafiq55/ardour-drum-mcp/compare/v0.1.0...v0.2.0) (2026-12-09)
 
 
