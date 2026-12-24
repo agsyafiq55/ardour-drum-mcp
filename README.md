@@ -152,13 +152,13 @@ An LLM can't hear audio, so the server renders the song and measures it:
 | `check_mix` | Renders the song, or a few bars, and reports loudness, peaks, tone, stereo, buried groups, groups that fight in the same range, and what changed since the last check. It can compare with a reference song. |
 | `mixer_overview` | Lists every fader, pan, send, plugin and setting |
 | `apply_mix` | Previews changes, then makes them. Reads each one back, and puts the whole batch back if one fails. |
-| `undo_mix` | Puts back the last batch of changes |
+| `undo_mix` | Puts back the last batch of changes. Leaves settings alone that you've changed by hand since. |
 | `mixing_guide` | The mixing workflow and advice per instrument, for any MCP app |
 | `mark_mix_copy` | Allows changes in a session folder, once you've said that it's a copy |
 
 Good to know:
 
-- **Work on a copy.** `apply_mix` refuses to change a session until you've confirmed that it's a copy. `check_mix` never changes your session. It reads the last saved version, so save in Ardour first. `apply_mix` saves the copy after each batch.
+- **Work on a copy.** `apply_mix` refuses to change a session until you've confirmed that it's a copy. `check_mix` never changes your session. It reads the newest saved version, so save in Ardour first. If you have an older snapshot open, say which one. `apply_mix` saves the copy after each batch.
 - It needs `ardour9-export`, which is installed with Ardour. If it isn't on your PATH, set `ARDOUR_EXPORT_TOOL`, or export the song yourself and pass the file as `audio_file`.
 - The first check is the slowest. Drum plugins are rendered once and kept in `~/.cache/ardour-drum-mcp` until their notes or settings change. Those files can take hundreds of MB.
 - A large DrumGizmo kit can need about 9 GB of free memory during that first render.

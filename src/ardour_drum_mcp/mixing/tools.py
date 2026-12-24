@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import re
+import tempfile
+import xml.etree.ElementTree as ET
 from collections.abc import Callable
 from dataclasses import astuple
 from datetime import datetime
@@ -20,10 +23,11 @@ from pydantic import Field
 
 from ..ardour.client import ArdourError
 from ..ardour.session_file import parse_tempo_map
-from ..ardour.timing import bar_to_seconds
+from ..ardour.timing import bar_to_quarters
 from . import analyze, mixer, report
 from .mixer import MixChange
-from .open_session import COPY_MARK, is_marked_copy, mark_copy, open_session_file, unsaved_faders
+from . import session_xml as sx
+from .open_session import COPY_MARK, copy_id, folder_to_change, mark_copy, open_session_file, unsaved_faders
 from .render import Render, RenderError, default_cache_dir, render
 
 INSTRUCTIONS = """
@@ -49,8 +53,13 @@ def read_guide(topic: str) -> str:
 def add_mixing_tools(server: MCPServer, make_client: Callable[[], Any], cache_dir: Path | None = None) -> None:
     cache = cache_dir or default_cache_dir()
 
+    # One at a time: checks and changes share the log, and a check can need most of the memory.
+    lock = anyio.Lock()
+
     def state_dir(folder: Path) -> Path:
-        return cache / sha256(str(folder.resolve()).encode()).hexdigest()[:12]
+        state = cache / sha256(str(folder.resolve()).encode()).hexdigest()[:12]
+        _match_history(state, copy_id(folder))
+        return state
 
     @server.tool(structured_output=False)
     def mixing_guide(topic: str = "start") -> str:
@@ -68,6 +77,7 @@ def add_mixing_tools(server: MCPServer, make_client: Callable[[], Any], cache_di
         reference: str | None = None,
         audio_file: str | None = None,
         groups: dict[str, list[str]] | None = None,
+        snapshot: str | None = None,
     ) -> str:
         """Render the open session, as last saved, and measure how it sounds: loudness, peaks, tone, stereo,
         which groups of tracks are buried or fight each other, and what changed since the last check.
@@ -77,7 +87,8 @@ def add_mixing_tools(server: MCPServer, make_client: Callable[[], Any], cache_di
         plugins are rendered once and kept). A loud 8-16 bar part is much faster and good for checking one change.
         reference: path to a released song (wav, flac, mp3) to compare with; ask the user for one.
         audio_file: measure this exported file instead of rendering. No per-group results.
-        groups: corrects the guessed groups, e.g. {"guitars": ["Track 4"]}."""
+        groups: corrects the guessed groups, e.g. {"guitars": ["Track 4"]}.
+        snapshot: which saved version to check, if the newest isn't the one the user has open."""
         if (start_bar is None) != (bars is None):
             raise ToolError("Give both start_bar and bars, or neither.")
         ref = _load(reference) if reference else None
@@ -85,17 +96,26 @@ def add_mixing_tools(server: MCPServer, make_client: Callable[[], Any], cache_di
             if audio_file:
                 data = _load(audio_file)
                 return await anyio.to_thread.run_sync(lambda: _file_report(data, ref, style))
-            async with make_client() as client:
-                file = open_session_file()
-                moved = await unsaved_faders(client, file)
-            text = await anyio.to_thread.run_sync(
-                lambda: _check(file, state_dir(file.parent), start_bar, bars, style, ref, groups))
+            async with lock:
+                async with make_client() as client:
+                    file = open_session_file(snapshot)
+                    moved = await unsaved_faders(client, file)
+                part = f"bars-{start_bar}-{start_bar + bars - 1}" if start_bar and bars else "song"
+                part += "-" + re.sub(r"[^\w-]+", "_", snapshot) if snapshot else ""
+                text = await anyio.to_thread.run_sync(
+                    lambda: _check(file, state_dir(file.parent), start_bar, bars, style, ref, groups, part))
+            others = len(list(file.parent.glob("*.ardour"))) - 1
+            if others and not snapshot:
+                text += (f"\nNote: the folder has {others} other saved version{'s' if others > 1 else ''}. "
+                         "If the user has an older one open, pass its name as snapshot.")
             if moved:
-                text += f"\nWarning: this checked the saved session, but these faders have moved since: {', '.join(moved)}. "
-                text += "Ask the user to save in Ardour, then check again."
+                text += "\nWarning: this checked the saved session, but these faders have moved since: "
+                text += f"{', '.join(moved)}. Ask the user to save in Ardour, then check again."
             return text
         except (ArdourError, RenderError) as exc:
             raise ToolError(str(exc)) from None
+        except OSError as exc:
+            raise ToolError(f"Couldn't prepare or read the render: {exc}") from None
 
     @server.tool(structured_output=False)
     async def mixer_overview(track: str | None = None) -> str:
@@ -118,26 +138,27 @@ def add_mixing_tools(server: MCPServer, make_client: Callable[[], Any], cache_di
         if not changes:
             raise ToolError("Give at least one change.")
         try:
-            async with make_client() as client:
-                if not write:
+            if not write:
+                async with make_client() as client:
                     lines = await mixer.preview(client, changes)
-                    return "\n".join(["Preview, nothing changed yet:", *lines])
-                folder = _need_copy()
-                lines = await mixer.apply(client, changes, state_dir(folder) / "changes.jsonl")
-                await client.call("session_save")
-                return "\n".join(["Changed, read back and saved:", *lines, "Run check_mix on the same part to see if it helped."])
+                return "\n".join(["Preview, nothing changed yet:", *lines])
+            async with lock, make_client() as client:
+                lines = await mixer.apply(client, changes, state_dir(_need_copy()) / "changes.jsonl")
+                await _save(client, lines)
+            lines.append("Run check_mix on the same part to see if it helped.")
+            return "\n".join(["Changed, read back and saved:", *lines])
         except ArdourError as exc:
             raise ToolError(str(exc)) from None
 
     @server.tool(structured_output=False)
     async def undo_mix() -> str:
-        """Put back everything the last apply_mix(write=True) changed. Call again to go further back."""
+        """Put back everything the last apply_mix(write=True) changed. Call again to go further back.
+        Settings that the user has changed by hand since then are left alone and listed."""
         try:
-            async with make_client() as client:
-                folder = _need_copy()
-                lines = await mixer.undo_last(client, state_dir(folder) / "changes.jsonl")
-                await client.call("session_save")
-                return "\n".join(["Undone and saved:", *lines])
+            async with lock, make_client() as client:
+                lines = await mixer.undo_last(client, state_dir(_need_copy()) / "changes.jsonl")
+                await _save(client, lines)
+            return "\n".join(["Undone and saved:", *lines])
         except ArdourError as exc:
             raise ToolError(str(exc)) from None
 
@@ -146,7 +167,7 @@ def add_mixing_tools(server: MCPServer, make_client: Callable[[], Any], cache_di
         """Allow apply_mix to change the open session. Only call this after the user has said that the open
         session is a copy. folder_name is its folder's name, as the user gave it."""
         try:
-            folder = open_session_file().parent
+            folder = folder_to_change()
         except ArdourError as exc:
             raise ToolError(str(exc)) from None
         if folder.name != folder_name:
@@ -155,9 +176,29 @@ def add_mixing_tools(server: MCPServer, make_client: Callable[[], Any], cache_di
         return f"'{folder.name}' is marked as a copy ({COPY_MARK}). Mix changes are allowed there."
 
 
+def _match_history(state: Path, mark: str | None) -> None:
+    """Drop the change log and the "before" mixes if they belong to an earlier copy with the same name."""
+    owner = state / "copy-id"
+    if owner.is_file() and owner.read_text(encoding="utf-8") != mark:
+        for old in (*state.glob("before-*.wav"), *state.glob("listen-*.wav"), *state.glob("last-*.json"),
+                    state / "changes.jsonl", owner):
+            old.unlink(missing_ok=True)
+    if mark is not None:
+        state.mkdir(parents=True, exist_ok=True)
+        owner.write_text(mark, encoding="utf-8")
+
+
+async def _save(client: Any, lines: list[str]) -> None:
+    try:
+        await client.call("session_save")
+    except ArdourError as exc:
+        raise ArdourError("\n".join(["These changes were made in Ardour but not saved. Ask the user to save there.",
+                                     *lines, str(exc)])) from None
+
+
 def _need_copy() -> Path:
-    folder = open_session_file().parent
-    if not is_marked_copy(folder):
+    folder = folder_to_change()
+    if copy_id(folder) is None:
         raise ToolError(
             f"'{folder.name}' isn't marked as a copy, so it won't be changed. Ask the user whether it's a copy. If not, "
             "they can close Ardour, duplicate the session folder and open the duplicate. Then call mark_mix_copy."
@@ -184,38 +225,48 @@ def _file_report(data: tuple[np.ndarray, int], ref: tuple[np.ndarray, int] | Non
     return "\n".join(lines + report.problem_lines(problems))
 
 
-def _span(session_file: Path, start_bar: int, bars: int) -> tuple[float, float]:
-    try:
-        tempo = parse_tempo_map(session_file)
-    except ValueError as exc:
-        raise RenderError(str(exc)) from None
-    return bar_to_seconds(start_bar, tempo), bar_to_seconds(start_bar + bars, tempo)
+def _span(session_file: Path, start_bar: int, bars: int, warnings: list[str]) -> tuple[float, float]:
+    root = ET.parse(session_file).getroot()
+    tempo_map = root.find("TempoMap")
+    if any(t.get("type", "Constant") != "Constant" for t in tempo_map.iter("Tempo")):
+        warnings.append("The tempo changes gradually somewhere, so bar positions inside that change are approximate.")
+    if tempo_map.find("MusicTimes/*") is not None:
+        warnings.append("Some markers restart the bar count. They're ignored, so bar numbers can be off.")
+    tempo = parse_tempo_map(session_file)
+    ticks = [round(bar_to_quarters(bar, tempo) * sx.TICKS) for bar in (start_bar, start_bar + bars)]
+    first, last = (sx.superclocks(root, f"b{t}") / sx.SUPERCLOCK for t in ticks)
+    return first, last
 
 
 def _check(session_file: Path, state: Path, start_bar: int | None, bars: int | None, style: str,
-           ref: tuple[np.ndarray, int] | None, groups: dict[str, list[str]] | None) -> str:
-    span = _span(session_file, start_bar, bars) if start_bar and bars else None
-    part = f"bars-{start_bar}-{start_bar + bars - 1}" if start_bar and bars else "song"
+           ref: tuple[np.ndarray, int] | None, groups: dict[str, list[str]] | None, part: str) -> str:
+    warnings: list[str] = []
+    try:
+        span = _span(session_file, start_bar, bars, warnings) if start_bar and bars else None
+    except ValueError as exc:
+        raise RenderError(str(exc)) from None
     state.mkdir(parents=True, exist_ok=True)
     saved = datetime.fromtimestamp(session_file.stat().st_mtime)
-    done = render(session_file, session_file.parent, state, state / "render", span, groups)
-
-    mix_audio, rate = analyze.load(done.mix)
+    with tempfile.TemporaryDirectory(dir=state, prefix="render-") as out:
+        done = render(session_file, session_file.parent, state, Path(out), span, groups)
+        mix_audio, rate = analyze.load(done.mix)
+        audio = {name: analyze.load(path) for name, path in done.stems.items()}
     mix = analyze.measure(mix_audio, rate)
     if mix is None:
         raise RenderError("The render is silent, so there's nothing to measure. Are all tracks muted?")
-    audio = {name: analyze.load(path) for name, path in done.stems.items()}
     measured = {name: analyze.measure(*a) for name, a in audio.items()}
     stands_out, clashes = analyze.compare_groups({n: a for n, a in audio.items() if measured[n]})
     against = analyze.measure(*ref) if ref else None
-    problems = report.find_problems(mix, measured, stands_out, clashes, style, against)
+    playing = {name: m for name, m in measured.items() if m or name not in done.resting}
+    problems = report.find_problems(mix, playing, stands_out, clashes, style, against)
 
     length = report.clock(len(mix_audio) / rate)
-    lines = [f"Checked {part.replace('-', ' ', 1)} ({length} long), as saved {saved:%Y-%m-%d %H:%M}"]
+    what = f"bars {start_bar}-{start_bar + bars - 1}" if start_bar and bars else "song"
+    lines = [f"Checked {what} ({length} long) in '{session_file.name}', saved {saved:%Y-%m-%d %H:%M}"]
     lines += report.mix_lines(mix)
     if against:
         lines += report.mix_lines(against, "Reference")
-    lines += report.group_lines(measured, done.groups, stands_out)
+    lines += report.group_lines(measured, done.groups, stands_out, done.resting)
     if span is None and len(done.sections) > 1:
         lines += _section_lines(done, mix_audio, audio, rate)
     lines += report.problem_lines(problems)
@@ -234,14 +285,16 @@ def _check(session_file: Path, state: Path, start_bar: int | None, bars: int | N
         sf.write(before, mix_audio, rate, subtype="FLOAT")
     elif before.is_file():
         lines += _listening_files(state, part, mix_audio, mix.lufs, before)
-    lines += [f"Warning: {w}" for w in done.warnings]
+    lines += [f"Warning: {w}" for w in warnings + done.warnings]
     return "\n".join(lines)
 
 
 def _section_lines(done: Render, mix: np.ndarray, audio: dict[str, tuple[np.ndarray, int]], rate: int) -> list[str]:
     lines = ["Sections (LUFS):"]
     for name, start, end in done.sections:
-        a, b = (int((t - done.start_seconds) * rate) for t in (start, end))
+        a, b = (min(max(int((t - done.start_seconds) * rate), 0), len(mix)) for t in (start, end))
+        if a >= b:
+            continue
         levels = {n: analyze.loudness(d[a:b], rate) for n, (d, _) in audio.items()}
         playing = ", ".join(f"{n} {v:.0f}" for n, v in levels.items() if v > analyze.SILENCE_LUFS)
         lines.append(f"  {report.clock(start)} {name}: mix {analyze.loudness(mix[a:b], rate):.1f} ({playing})")

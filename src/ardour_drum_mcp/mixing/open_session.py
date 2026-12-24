@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import math
 import os
+import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
@@ -16,7 +17,10 @@ from ..ardour.session_file import ENV_SESSION_FILE, default_config_dirs
 from . import session_xml as sx
 
 COPY_MARK = "ai-mix-copy.txt"
-COPY_TEXT = "This session folder is a copy that the AI mixing tools may change. Delete this file to stop them.\n"
+COPY_TEXT = (
+    "This session folder is a copy that the AI mixing tools may change. Delete this file to stop them.\n"
+    "undo_mix can't go back past that point.\n"
+)
 
 
 def _folders_in_use(proc: Path = Path("/proc")) -> set[Path]:
@@ -26,10 +30,16 @@ def _folders_in_use(proc: Path = Path("/proc")) -> set[Path]:
         try:
             if not os.readlink(pid / "exe").rpartition("/")[2].startswith("ardour-"):
                 continue
-            targets = [os.readlink(fd) for fd in (pid / "fd").iterdir()]
+            files = list((pid / "fd").iterdir())
         except OSError:
             continue
-        folders |= {Path(t.split("/interchange/")[0]) for t in targets if "/interchange/" in t}
+        for fd in files:
+            try:
+                target = os.readlink(fd)
+            except OSError:
+                continue  # closed in the meantime
+            if "/interchange/" in target:
+                folders.add(Path(target.split("/interchange/")[0]))
     return {f for f in folders if any(f.glob("*.ardour"))}
 
 
@@ -42,20 +52,41 @@ def _last_opened() -> Path | None:
     return None
 
 
-def open_session_file() -> Path:
-    """The open session's newest saved file. Copies share one session name, so the name can't tell them apart."""
+def open_session_file(snapshot: str | None = None) -> Path:
+    """The open session's newest saved file, or the one called `snapshot`."""
     env = os.environ.get(ENV_SESSION_FILE)
-    if env:
+    if env and not snapshot:
         return Path(env).expanduser()
+    folder = Path(env).expanduser().parent if env else _open_folder()
+    files = sorted(folder.glob("*.ardour"), key=lambda p: p.stat().st_mtime)
+    if not snapshot:
+        return files[-1]
+    for f in files:
+        if snapshot in (f.name, f.stem):
+            return f
+    raise ArdourError(f"No saved version called '{snapshot}'. There are: {', '.join(sorted(f.stem for f in files))}")
+
+
+def _open_folder() -> Path:
+    """Copies share one session name, so the name can't tell which folder is open."""
     folders = _folders_in_use()
     if len(folders) > 1:
         names = ", ".join(sorted(f.name for f in folders))
         raise ArdourError(f"More than one session is open ({names}). Close the others, or set {ENV_SESSION_FILE}.")
     folder = folders.pop() if folders else _last_opened()
-    files = sorted(folder.glob("*.ardour"), key=lambda p: p.stat().st_mtime) if folder else []
-    if not files:
+    if not folder or not any(folder.glob("*.ardour")):
         raise ArdourError(f"Couldn't find the open session's folder. Set {ENV_SESSION_FILE} to its .ardour file.")
-    return files[-1]
+    return folder
+
+
+def folder_to_change() -> Path:
+    """The folder of the session that a change would land in: what Ardour has open, not what a setting says."""
+    folder = _open_folder()
+    env = os.environ.get(ENV_SESSION_FILE)
+    if env and Path(env).expanduser().parent.resolve() != folder.resolve():
+        raise ArdourError(f"{ENV_SESSION_FILE} points to '{Path(env).parent.name}', but Ardour has "
+                          f"'{folder.name}' open. Nothing was changed. Correct or remove that setting.")
+    return folder
 
 
 async def unsaved_faders(client: Any, session_file: Path) -> list[str]:
@@ -76,9 +107,14 @@ async def unsaved_faders(client: Any, session_file: Path) -> list[str]:
     return moved
 
 
-def is_marked_copy(folder: Path) -> bool:
-    return (folder / COPY_MARK).is_file()
+def copy_id(folder: Path) -> str | None:
+    """Tells this copy from an earlier one with the same name. None if the folder isn't marked as a copy."""
+    mark = folder / COPY_MARK
+    if not mark.is_file():
+        return None
+    return mark.read_text(encoding="utf-8").rpartition("id: ")[2].strip()
 
 
 def mark_copy(folder: Path) -> None:
-    (folder / COPY_MARK).write_text(COPY_TEXT, encoding="utf-8")
+    if copy_id(folder) is None:
+        (folder / COPY_MARK).write_text(f"{COPY_TEXT}id: {uuid.uuid4().hex}\n", encoding="utf-8")

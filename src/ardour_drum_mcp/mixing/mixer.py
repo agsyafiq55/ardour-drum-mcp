@@ -1,8 +1,14 @@
-"""Read and change the mixer through Ardour's MCP server, with a log so changes can be undone."""
+"""Read and change the mixer through Ardour's MCP server, with a log so changes can be undone.
+
+The log has one JSON list of steps per batch. A step is logged before it's made, so undo_mix can
+always put it back, even after a crash or a lost connection.
+"""
 
 from __future__ import annotations
 
 import json
+from collections import Counter
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -34,6 +40,10 @@ class MixChange(BaseModel):
     params: dict[str, float] = Field(default_factory=dict, description="Parameter label -> value, in its own unit")
 
 
+class Gone(ArdourError):
+    """The track, plugin or send isn't there."""
+
+
 async def _routes(client: Any) -> list[dict]:
     return list((await client.call("tracks_list", {"includeHidden": True})).get("tracks", []))
 
@@ -42,16 +52,20 @@ async def _route_id(client: Any, name: str) -> str:
     routes = await _routes(client)
     hits = [r["id"] for r in routes if r["name"] == name]
     if len(hits) != 1:
-        raise ArdourError(f"No track or bus called '{name}'. There are: {', '.join(r['name'] for r in routes)}")
+        raise Gone(f"No track or bus called '{name}'. There are: {', '.join(r['name'] for r in routes)}")
     return hits[0]
 
 
+async def _chain(client: Any, rid: str) -> list[dict]:
+    return (await client.call("track_get_info", {"id": rid})).get("plugins", [])
+
+
 async def _plugin_index(client: Any, rid: str, track: str, plugin: str, number: int) -> int:
-    chain = (await client.call("track_get_info", {"id": rid})).get("plugins", [])
+    chain = await _chain(client, rid)
     hits = [p["index"] for p in chain if p["name"].lower() == plugin.lower()]
     if len(hits) < number:
         names = ", ".join(p["name"] for p in chain) or "none"
-        raise ArdourError(f"'{track}' has no plugin '{plugin}'" + (f" number {number}" if number > 1 else "")
+        raise Gone(f"'{track}' has no plugin '{plugin}'" + (f" number {number}" if number > 1 else "")
                           + f". It has: {names}. Use add=True to add one.")
     return hits[number - 1]
 
@@ -148,12 +162,12 @@ async def _plan(client: Any, c: MixChange) -> list[dict]:
         return steps
     if c.add:
         found = await _find_plugin(client, c.plugin)
-        args = {"pluginId": found["pluginId"], "enabled": True}
-        if c.position is not None:
-            args["position"] = c.position
+        # Ardour's own `position` also counts the fader and sends, so the plugin is moved into place afterwards.
+        args = {"pluginId": found["pluginId"], "enabled": c.enabled is not False}
         settings = ", ".join(f"{k} {v:g}" for k, v in c.params.items())
-        step(f"add {found['name']} ({found['typeLabel']})" + (f" with {settings}" if settings else ""),
-             "plugin_add_by_plugin_id", args, {}, plugin=found["name"], params=c.params)
+        step(f"add {found['name']} ({found['typeLabel']})" + (" bypassed" if c.enabled is False else "")
+             + (f" with {settings}" if settings else ""), "plugin_add_by_plugin_id", args, {},
+             plugin=found["name"], params=c.params, position=c.position, before=[p["name"] for p in info["plugins"]])
         return steps
     index = await _plugin_index(client, rid, c.track, c.plugin, c.number)
     where = {"plugin": c.plugin, "number": c.number}
@@ -199,30 +213,82 @@ async def _run(client: Any, s: dict, args: dict) -> None:
     await client.call(s["tool"], full)
 
 
-async def _add(client: Any, s: dict) -> dict:
-    """Add a plugin and work out which one it became: Ardour doesn't always honour the position."""
+async def _add(client: Any, s: dict, save: Callable[[], None]) -> None:
+    """Add a plugin, move it into place and note in `s` which one it became."""
     rid = await _route_id(client, s["track"])
-    before = [p["name"] for p in (await client.call("track_get_info", {"id": rid})).get("plugins", [])]
-    await client.call(s["tool"], {"id": rid, **s["args"]})
-    after = [p["name"] for p in (await client.call("track_get_info", {"id": rid})).get("plugins", [])]
-    if len(after) != len(before) + 1:
-        raise ArdourError(f"Ardour didn't add {s['plugin']} to '{s['track']}'.")
-    at = next((i for i, (a, b) in enumerate(zip(before, after)) if a != b), len(before))
-    want = s["args"].get("position")
-    if want is not None and want < len(after) and at != want:
-        await client.call("plugin_reorder", {"id": rid, "fromIndex": at, "toIndex": want})
-        after = [p["name"] for p in (await client.call("track_get_info", {"id": rid})).get("plugins", [])]
-        at = want
-    return {**s, "plugin": after[at], "number": after[: at + 1].count(after[at])}
+
+    def place(names: list[str], at: int) -> dict:
+        return {"chain": names, "number": names[: at + 1].count(names[at])}
+
+    def note(answer: dict, key: str) -> tuple[int, list[dict]]:
+        chain = answer.get("plugins", [])
+        names = [p["name"] for p in chain]
+        at = next((i for i, p in enumerate(chain) if p["index"] == answer.get(key)), None)
+        if at is None:
+            raise ArdourError(f"Ardour didn't say where it put {s['plugin']} on '{s['track']}'.")
+        s.update(plugin=names[at], places=[place(names, at)])
+        save()
+        return at, chain
+
+    async def move(to: int, key: str, tool: str, args: dict) -> tuple[int, list[dict]]:
+        names = [p["name"] for i, p in enumerate(chain) if i != at]
+        s["places"].append(place([*names[:to], s["plugin"], *names[to:]], to))  # in case the answer gets lost
+        save()
+        return note(await client.call(tool, {"id": rid, **args}), key)
+
+    at, chain = note(await client.call(s["tool"], {"id": rid, **s["args"]}), "pluginIndex")
+    last = len(chain) - 1
+    want = last if s["position"] is None else min(s["position"], last)
+    before_fader = sum(bool(p["preFader"]) for i, p in enumerate(chain) if i != at)
+    if chain[at]["preFader"] == (want > before_fader):  # it belongs on the other side of the fader
+        after = want > before_fader
+        at, chain = await move(last if after else before_fader, "resolvedPluginIndex", "plugin_set_position",
+                               {"pluginIndex": chain[at]["index"], "postFader": after})
+    if at != want:
+        at, chain = await move(want, "resolvedToIndex", "plugin_reorder",
+                               {"fromIndex": chain[at]["index"], "toIndex": chain[want]["index"]})
+    if at != want:
+        raise ArdourError(f"Ardour put {s['plugin']} in the wrong place on '{s['track']}'.")
+    s["number"] = s["places"][0]["number"]
+    s["text"] += f", place {at + 1} of {len(chain)}" + ("" if chain[at]["preFader"] else " (after the fader)")
 
 
-async def _undo_step(client: Any, s: dict) -> None:
-    if s["tool"] == "plugin_add_by_plugin_id":
-        rid = await _route_id(client, s["track"])
-        index = await _plugin_index(client, rid, s["track"], s["plugin"], s["number"])
-        await client.call("plugin_remove", {"id": rid, "pluginIndex": index})
+async def _undo_add(client: Any, s: dict) -> str | None:
+    """Remove an added plugin, if it's certain which one that is. Returns why it was left, if it was."""
+    rid = await _route_id(client, s["track"])
+    chain = await _chain(client, rid)
+    names = [p["name"] for p in chain]
+    if names == s["before"]:
+        return None
+    numbers = {p["number"] for p in s.get("places", []) if p["chain"] == names}
+    if len(numbers) == 1:
+        at = [i for i, n in enumerate(names) if n == s["plugin"]][numbers.pop() - 1]
     else:
-        await _run(client, s, s["old"])
+        # The chain changed since, or the connection was lost before Ardour's answer came.
+        extra = list((Counter(names) - Counter(s["before"])).elements())
+        if not extra:
+            return "it's already gone"
+        if len(extra) > 1 or names.count(extra[0]) > 1:
+            return "other plugins on the track changed too, so it isn't clear which one to remove. Remove it by hand"
+        at = names.index(extra[0])
+    await client.call("plugin_remove", {"id": rid, "pluginIndex": chain[at]["index"]})
+    return None
+
+
+async def _undo_step(client: Any, s: dict, force: bool) -> str | None:
+    """Put one step back, unless the user has changed the same thing since. Returns why it was left, if it was."""
+    if s["tool"] == "plugin_add_by_plugin_id":
+        return await _undo_add(client, s)
+    now = await _current(client, s)
+    if not force and now is not None and not isinstance(now, bool) and _off(s, now, "args"):
+        return "it was changed by hand since" if _off(s, now, "old") else None
+    if s.get("added"):
+        return None  # goes away with its plugin
+    await _run(client, s, s["old"])
+    now = await _current(client, s)
+    if _off(s, now, "old"):
+        raise ArdourError(f"Ardour still reports {now}")
+    return None
 
 
 async def _current(client: Any, s: dict) -> float | bool | None:
@@ -238,18 +304,26 @@ async def _current(client: Any, s: dict) -> float | bool | None:
     if s["tool"] == "track_set_pan":
         return info["pan"]["position"]
     if s["tool"] == "track_set_send_level_db":
-        return next(x["db"] for x in info["sends"] if x["index"] == s["args"]["sendIndex"])
+        level = next((x["db"] for x in info["sends"] if x["index"] == s["args"]["sendIndex"]), None)
+        if level is None:
+            raise Gone(f"'{s['track']}' no longer has that send.")
+        return level
     if s["tool"] == "plugin_set_enabled":
         index = await _plugin_index(client, rid, s["track"], s["plugin"], s["number"])
         return next(p["enabled"] for p in info["plugins"] if p["index"] == index)
     return None  # mute shows up late in track_get_info; adding a plugin is checked in _add
 
 
-def _wrong(s: dict, now: float | bool | None) -> bool:
+def _off(s: dict, now: float | bool | None, key: str) -> bool:
+    """Is the live value different from the step's new ("args") or old ("old") value?"""
     if now is None:
         return False
-    want = next(v for k, v in s["args"].items() if k not in ("controlId", "sendIndex"))
-    return abs(float(now) - float(want)) > max(0.02, abs(float(want)) * 0.01)
+    want, other = (next(float(v) for k, v in s[x].items() if k not in ("controlId", "sendIndex"))
+                   for x in (key, "old" if key == "args" else "args"))
+    slack = max(0.02, abs(want) * 0.01)
+    if want != other:
+        slack = min(slack, abs(want - other) / 2)  # an ignored change mustn't pass as made
+    return abs(float(now) - want) > slack
 
 
 async def preview(client: Any, changes: list[MixChange]) -> list[str]:
@@ -265,56 +339,99 @@ async def preview(client: Any, changes: list[MixChange]) -> list[str]:
 async def apply(client: Any, changes: list[MixChange], log: Path) -> list[str]:
     """Make the changes and log them. If one fails, everything in this batch is put back."""
     await preview(client, changes)  # catch bad names and values before touching anything
+    batches = _read_log(log)
     done: list[dict] = []
+
+    def save() -> None:
+        _write_log(log, [*batches, done] if done else batches)
+
+    async def make(s: dict) -> None:
+        done.append(s)
+        save()
+        if s["tool"] == "plugin_add_by_plugin_id":
+            await _add(client, s, save)
+            save()
+            if s["params"]:
+                rid = await _route_id(client, s["track"])
+                index = await _plugin_index(client, rid, s["track"], s["plugin"], s["number"])
+                have = await _params(client, rid, index)
+                for p in _param_steps(s["track"], s["plugin"], s["number"], s["params"], have):
+                    await make({**p, "added": True})
+            return
+        await _run(client, s, s["args"])
+        now = await _current(client, s)
+        if _off(s, now, "args"):
+            raise ArdourError(f"{s['track']}: {s['text']} didn't stick; Ardour reports {now}.")
+
     try:
-        for c in changes:
+        # Plugins are added last, so `number` still means what mixer_overview showed.
+        for c in sorted(changes, key=lambda c: c.add):
             for s in await _plan(client, c):
-                if s["tool"] == "plugin_add_by_plugin_id":
-                    extra = await _add_logged(client, s, done)
-                else:
-                    extra = [s]
-                for e in extra:
-                    done.append(e)
-                    await _run(client, e, e["args"])
-                    now = await _current(client, e)
-                    if _wrong(e, now):
-                        raise ArdourError(f"{e['track']}: {e['text']} didn't stick; Ardour reports {now}.")
-    except ArdourError as exc:
-        problems = await _undo_all(client, done)
-        state = "Everything in this batch was put back." if not problems else "Not put back: " + "; ".join(problems)
+                await make(s)
+    except Exception as exc:
+        _, left, failed = await _undo_all(client, done, force=True)
+        done[:] = failed
+        save()
+        state = "Everything in this batch was put back."
+        if left or failed:
+            state = "Not put back: " + "; ".join([*left, *(f"{s['track']}: {s['text']}" for s in failed)]) + "."
+        if failed:
+            state += " Once Ardour answers again, undo_mix puts back the rest."
         raise ArdourError(f"{exc} {state}") from None
-    log.parent.mkdir(parents=True, exist_ok=True)
-    with log.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(done) + "\n")
     return [f"  {s['track']}: {s['text']}" for s in done]
 
 
-async def _add_logged(client: Any, s: dict, done: list[dict]) -> list[dict]:
-    """Add a plugin and return the steps for its settings."""
-    added = await _add(client, s)
-    done.append(added)  # logged before its settings are checked, so a bad setting still removes it
-    rid = await _route_id(client, s["track"])
-    index = await _plugin_index(client, rid, s["track"], added["plugin"], added["number"])
-    have = await _params(client, rid, index) if s["params"] else []
-    return _param_steps(s["track"], added["plugin"], added["number"], s["params"], have)
-
-
-async def _undo_all(client: Any, steps: list[dict]) -> list[str]:
-    problems = []
+async def _undo_all(client: Any, steps: list[dict], force: bool = False) -> tuple[list[str], list[str], list[dict]]:
+    """Put steps back, last one first. Returns what was undone, what was left alone and why, and the
+    steps that failed. `force` also undoes values that don't match what was asked for."""
+    undone, left, failed = [], [], []
+    kept = {}  # added plugins that have to stay, and why
     for s in reversed(steps):
+        name = f"{s['track']}: {s['text']}"
+        plugin = (s["track"], s.get("plugin"), s.get("number"))
         try:
-            await _undo_step(client, s)
-        except ArdourError as exc:
-            problems.append(f"{s['track']}: {s['text']} ({exc})")
-    return problems
+            is_add = s["tool"] == "plugin_add_by_plugin_id"
+            why = kept.get(plugin) if is_add else None
+            why = why or await _undo_step(client, s, force)
+        except Gone:
+            if s.get("added"):
+                continue
+            why = "it no longer exists"
+        except ArdourError:
+            failed.insert(0, s)
+            continue
+        if why:
+            left.append(f"{name} ({why})")
+            if s.get("added"):
+                kept[plugin] = "its settings were changed by hand since"
+        else:
+            undone.append(name)
+    return undone, left, failed
 
 
 async def undo_last(client: Any, log: Path) -> list[str]:
-    batches = log.read_text(encoding="utf-8").splitlines() if log.is_file() else []
+    batches = _read_log(log)
     if not batches:
         raise ArdourError("There are no mix changes left to undo.")
-    steps = json.loads(batches[-1])
-    problems = await _undo_all(client, steps)
-    log.write_text("".join(b + "\n" for b in batches[:-1]), encoding="utf-8")
-    lines = [f"  undid {s['track']}: {s['text']}" for s in reversed(steps)]
-    return lines + [f"  FAILED {p}" for p in problems]
+    undone, left, failed = await _undo_all(client, batches.pop())
+    _write_log(log, [*batches, failed] if failed else batches)
+    lines = [f"  undid {x}" for x in undone] + [f"  left alone {x}" for x in left]
+    if failed:
+        lines += [f"  FAILED {s['track']}: {s['text']}" for s in failed]
+        raise ArdourError("Not everything could be put back. The failed steps are still in the log: "
+                          "check that Ardour is running, then run undo_mix again.\n" + "\n".join(lines))
+    return lines
+
+
+def _read_log(log: Path) -> list[list[dict]]:
+    return [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()] if log.is_file() else []
+
+
+def _write_log(log: Path, batches: list[list[dict]]) -> None:
+    if not batches:
+        log.unlink(missing_ok=True)
+        return
+    log.parent.mkdir(parents=True, exist_ok=True)
+    new = log.with_suffix(".new")
+    new.write_text("".join(json.dumps(b) + "\n" for b in batches), encoding="utf-8")
+    new.replace(log)  # in one go, so a crash can't leave half a log

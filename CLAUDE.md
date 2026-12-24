@@ -22,7 +22,7 @@ Local MCP server (Python, `mcp` 2.x `MCPServer` + `mido`) that generates MIDI dr
 - No region-delete tool; `session_undo` takes 2 steps per imported region
 - Find regions by track + position, never by name: user edits rename them
 - In a session file, region position is the part after `@` in `length`, routes point to playlists by `audio-playlist` ID, times are `a<superclock>` (5880/sample at 48 kHz) or `b<ticks>` (1920/quarter)
-- `plugin_add_*` position isn't reliable on the Master bus: re-read the chain and address plugins by name before setting params
+- `position` in `plugin_add_*` also counts the fader and sends, unlike the plugin indexes everywhere else, so plugins land in the wrong place or after the fader. Add without it, then use `plugin_set_position` (side of the fader) and `plugin_reorder`. Their answers contain the new chain
 - Every region split adds 64-sample fades, so volume ramps made of many short pieces flutter audibly. Volume changes belong in automation (not available via MCP)
 - `track_set_mute` takes `value`
 
@@ -34,6 +34,8 @@ Local MCP server (Python, `mcp` 2.x `MCPServer` + `mido`) that generates MIDI dr
   - It can crash on exit after writing a complete file: judge by the file's length, not the exit code
 - `id` attributes inside a plugin's state are parameter numbers, not object IDs: never renumber them
 - Freezing runs one at a time (a DrumGizmo kit can need 9 GB); light renders run 3 at a time (about 1.5 GB each)
+- Every mix change is logged before it's made, so undo works after a lost connection. Two plugins with the same name can only be told apart by their order: if that isn't clear, leave them and say so
+- To test against real Ardour without the user's session: `hardour-9.8.271 -P -c <name> <folder> <snapshot>` on a scratch copy, with a private `XDG_CONFIG_HOME` whose `config` has another MCP port
 - Never save a named snapshot just to read the state (`session_save` with `snapshotName`, `session_quick_snapshot`): Ardour copies every MIDI file in the session each time. A plain `session_save` doesn't
 - Copies share one session name, so the open folder comes from the files Ardour has open (`/proc`), then from `recent`
 - Exports run with a private `XDG_CONFIG_HOME`, or every render lands in the user's recent sessions, which the drum tools read too

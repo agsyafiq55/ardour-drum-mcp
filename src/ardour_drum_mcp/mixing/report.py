@@ -117,10 +117,11 @@ def mix_lines(m: Measures, title: str = "Mix") -> list[str]:
 
 
 def group_lines(groups: dict[str, Measures | None], tracks: dict[str, list[str]],
-                stands_out: dict[str, float]) -> list[str]:
+                stands_out: dict[str, float], resting: set[str]) -> list[str]:
     lines = ["Groups (before the Master's plugins):"]
     for name, m in groups.items():
-        level = "silent" if m is None else f"{m.lufs:.1f} LUFS"
+        silent = "doesn't play here" if name in resting else "silent"
+        level = silent if m is None else f"{m.lufs:.1f} LUFS"
         clear = f", stands out by {stands_out[name]:+.1f} dB" if name in stands_out and m else ""
         lines.append(f"  {name}: {level}{clear} [{', '.join(tracks.get(name, []))}]")
     return lines

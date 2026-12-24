@@ -42,6 +42,7 @@ class Render:
     start_seconds: float
     sections: list[tuple[str, float, float]]
     warnings: list[str] = field(default_factory=list)
+    resting: set[str] = field(default_factory=set)  # groups without a region in the rendered part
 
 
 def default_cache_dir() -> Path:
@@ -59,6 +60,10 @@ def find_export_tool() -> str:
     return found
 
 
+def _copy_tree(src: Path, dst: Path, **kw) -> None:
+    shutil.copytree(src, dst, ignore_dangling_symlinks=True, **kw)
+
+
 def _private_config(folder: Path) -> None:
     """A copy of Ardour's settings for the export tool, which would otherwise add every
     render to the user's list of recent sessions."""
@@ -67,7 +72,7 @@ def _private_config(folder: Path) -> None:
     home = next(iter(ours.values())).parent
     for f in home.iterdir() if home.is_dir() else ():
         if f.name in ours:
-            shutil.copytree(f, folder / f.name, ignore=shutil.ignore_patterns("recent"))
+            _copy_tree(f, folder / f.name, ignore=shutil.ignore_patterns("recent"))
         else:
             (folder / f.name).symlink_to(f)
 
@@ -109,9 +114,9 @@ def _work_copy(session_dir: Path, folder: Path) -> Path:
             (dst / f.name).symlink_to(f)
         midi = src.parent / "midifiles"
         if midi.is_dir():
-            shutil.copytree(midi, dst.parent / "midifiles")
+            _copy_tree(midi, dst.parent / "midifiles")
     if (session_dir / "plugins").is_dir():
-        shutil.copytree(session_dir / "plugins", folder / "plugins")
+        _copy_tree(session_dir / "plugins", folder / "plugins")
     if (session_dir / "externals").is_dir():
         (folder / "externals").symlink_to(session_dir / "externals")
     for name in ("analysis", "dead", "export", "peaks"):
@@ -127,22 +132,26 @@ def _write(root: ET.Element, folder: Path, name: str) -> str:
 def _freeze_key(root: ET.Element, name: str, folder: Path) -> str:
     """Changes when the track's notes, instrument settings, timing or length change; not when the mix does."""
     r = sx.route(root, name)
-    plugin, count = sx.instrument(r)
-    h = hashlib.sha256(repr((sx.session_range(root), count, sorted(plugin.attrib.items()))).encode())
+    instrument, count = sx.instrument(r)
+    processors = r.findall("Processor")
+    chain = [p for p in processors[: processors.index(instrument) + 1] if sx.is_plugin(p)]
+    h = hashlib.sha256(repr((sx.session_range(root), count)).encode())
     pl = sx.playlist(root, r)
     used = {v for reg in pl.iter("Region") for k, v in reg.attrib.items() if k.startswith("source-")}
-    for el in (pl, root.find("TempoMap"), *plugin.iter("Port")):
+    for el in (pl, root.find("TempoMap"), *r.findall("Automation"), *chain):
+        el = copy.deepcopy(el)
+        for x in el.iter("lv2"):
+            x.attrib.pop("state-dir", None)  # renumbered on every save; its content counts below
         h.update(ET.tostring(el))
     names = {s.get("name") for s in root.find("Sources") if s.get("id") in used}
     for f in sorted(folder.glob("interchange/*/midifiles/*")):
         if f.name in names:
             h.update(f.read_bytes())
-    for state in plugin.iter("lv2"):
-        for f in sorted((folder / "plugins" / plugin.get("id") / state.get("state-dir", "-")).rglob("*")):
-            if f.is_file():
-                h.update(f.read_bytes())
-    for chunk in plugin.iter("chunk"):
-        h.update((chunk.text or "").encode())
+    for plugin in chain:
+        for state in plugin.iter("lv2"):
+            for f in sorted((folder / "plugins" / plugin.get("id") / state.get("state-dir", "-")).rglob("*")):
+                if f.is_file():
+                    h.update(f.read_bytes())
     return h.hexdigest()[:16]
 
 
@@ -150,14 +159,16 @@ def _freeze(tool: str, root: ET.Element, name: str, folder: Path, frozen_dir: Pa
     slug = hashlib.sha256(name.encode()).hexdigest()[:8]
     wav = frozen_dir / f"{slug}-{_freeze_key(root, name, folder)}.wav"
     if not wav.is_file():
-        for old in frozen_dir.glob(f"{slug}-*.wav"):
-            old.unlink()
         alone = copy.deepcopy(root)
         sx.freeze_only(alone, name)
-        part = wav.with_suffix(".part.wav")
+        new = folder / wav.name
         start, end = sx.session_range(alone)
-        _export(tool, folder, _write(alone, folder, f"freeze-{slug}"), part, (end - start) / sx.SUPERCLOCK)
-        part.rename(wav)
+        _export(tool, folder, _write(alone, folder, f"freeze-{slug}"), new, (end - start) / sx.SUPERCLOCK)
+        if _is_silent(new):
+            return new  # not kept: the cause can be outside the session, like a missing drum kit
+        for old in frozen_dir.glob(f"{slug}-*.wav"):
+            old.unlink()
+        new.rename(wav)
     return wav
 
 
@@ -191,6 +202,14 @@ def render(
             warnings.append(f"Cut off by the session's end marker: {', '.join(late)}. Exports lose that part too.")
         grouped = sx.group_tracks(root, groups)
         sx.master(root)
+        start, end = song
+        if span:
+            start = max(song[0], round(span[0] * sx.SUPERCLOCK))
+            end = min(song[1], round(span[1] * sx.SUPERCLOCK))
+            if end <= start:
+                raise ValueError("That part of the song is outside the session's start/end markers.")
+        resting = {g for g, names in grouped.items() if not any(sx.plays(root, n, start, end) for n in names)}
+        marks = sx.sections(root)
     except ValueError as exc:
         raise RenderError(str(exc)) from None
 
@@ -204,19 +223,12 @@ def render(
         # One at a time: a sampled drum kit can need many GB of memory.
         frozen = {i.name: _freeze(tool, root, i.name, folder, frozen_dir) for i in sx.instruments(root)}
         for name, wav in frozen.items():
-            if _is_silent(wav):
+            if wav.parent == folder:
                 warnings.append(f"'{name}' has notes but rendered silent; check its instrument plugin.")
             (audio_dir / wav.name).symlink_to(wav)
             sx.swap_in_audio(root, name, wav.name, song[0], song[1] - song[0])
 
-        start, end = song
-        if span:
-            start = max(song[0], round(span[0] * sx.SUPERCLOCK))
-            end = min(song[1], round(span[1] * sx.SUPERCLOCK))
-            if end <= start:
-                raise RenderError("That part of the song is outside the session's start/end markers.")
-            sx.set_session_range(root, start, end)
-
+        sx.set_session_range(root, start, end)
         jobs = {"mix": _write(root, folder, "mix")}
         for group, names in grouped.items():
             part = copy.deepcopy(root)
@@ -227,4 +239,4 @@ def render(
             files = dict(zip(jobs, pool.map(
                 lambda j: _export(tool, folder, j[1], out_dir / f"{j[1]}.wav", (end - start) / sx.SUPERCLOCK),
                 jobs.items())))
-    return Render(files.pop("mix"), files, grouped, start / sx.SUPERCLOCK, sx.sections(root), warnings)
+    return Render(files.pop("mix"), files, grouped, start / sx.SUPERCLOCK, marks, warnings, resting)

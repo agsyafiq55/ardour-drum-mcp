@@ -9,6 +9,10 @@ import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 
+import numpy as np
+
+from ..ardour.timing import BBT_TICKS_PER_BEAT as TICKS  # per quarter note
+
 SUPERCLOCK = 282_240_000  # Ardour's time unit: ticks per second
 PLUGIN_TYPES = {"lv2", "luaproc", "lxvst", "vst3", "windows-vst", "mac-vst", "audiounit", "ladspa"}
 MUTE_EVERYWHERE = "PreFader,PostFader,Listen,Main,SurroundSend"
@@ -72,10 +76,53 @@ def is_muted(r: ET.Element) -> bool:
     return r.get("active") == "0" or (mute is not None and float(mute.get("value", 0)) > 0)
 
 
+def _tempo_points(root: ET.Element) -> tuple[list[int], list[int]]:
+    """The tempo map as matching positions in ticks and in superclocks."""
+    ticks, clocks, per_tick = [], [], 0.0
+    for t in root.iterfind("TempoMap/Tempos/Tempo"):
+        if t.get("active") == "0":
+            continue
+        beats, rest = t.get("quarters").split(":")
+        ticks.append(int(beats) * TICKS + int(rest))
+        clocks.append(int(t.get("sclock")))
+        per_tick = 60 * SUPERCLOCK * int(t.get("note-type", 4)) / 4 / float(t.get("npm")) / TICKS
+    if not ticks:
+        raise ValueError("The session has positions in beats but no tempo map, so it can't be rendered.")
+    far = 10**9
+    return [*ticks, ticks[-1] + far], [*clocks, clocks[-1] + round(far * per_tick)]
+
+
+def superclocks(root: ET.Element, time: str) -> int:
+    """A position from the session file: "a<superclocks>" or "b<ticks>". Approximate inside a tempo ramp."""
+    if time[0] == "a":
+        return int(time[1:])
+    ticks, clocks = _tempo_points(root)
+    return round(float(np.interp(int(time[1:]), ticks, clocks)))
+
+
+def region_span(root: ET.Element, region: ET.Element) -> tuple[int, int]:
+    """Start and end in superclocks. Length and position can each be in either unit."""
+    length, position = region.get("length").split("@")
+    start = superclocks(root, position)
+    if length[0] == "a":
+        return start, start + int(length[1:])
+    ticks, clocks = _tempo_points(root)
+    end = np.interp(start, clocks, ticks) + int(length[1:])
+    return start, round(float(np.interp(end, ticks, clocks)))
+
+
+def plays(root: ET.Element, name: str, start: int, end: int) -> bool:
+    """Does this track have a region between two superclock positions?"""
+    r = route(root, name)
+    return not is_muted(r) and has_regions(root, r) and any(
+        a < end and b > start for a, b in
+        (region_span(root, reg) for reg in playlist(root, r).findall("Region") if reg.get("muted") != "1"))
+
+
 def session_range(root: ET.Element) -> tuple[int, int]:
     """Start and end of the session range, in superclocks."""
     loc = _range_location(root)
-    return int(loc.get("start")[1:]), int(loc.get("end")[1:])
+    return superclocks(root, loc.get("start")), superclocks(root, loc.get("end"))
 
 
 def set_session_range(root: ET.Element, start: int, end: int) -> None:
@@ -94,23 +141,16 @@ def _range_location(root: ET.Element) -> ET.Element:
 def sections(root: ET.Element) -> list[tuple[str, float, float]]:
     """Named markers as (name, start, end) in seconds; each runs to the next one."""
     marks = sorted(
-        (int(loc.get("start")[1:]), loc.get("name")) for loc in root.iter("Location")
-        if "IsMark" in loc.get("flags", "") and "IsHidden" not in loc.get("flags", "")
-        and loc.get("start", "").startswith("a"))
+        (superclocks(root, loc.get("start")), loc.get("name")) for loc in root.iter("Location")
+        if "IsMark" in loc.get("flags", "") and "IsHidden" not in loc.get("flags", ""))
     ends = [m[0] for m in marks[1:]] + [session_range(root)[1]]
     return [(name, a / SUPERCLOCK, b / SUPERCLOCK) for (a, name), b in zip(marks, ends) if b > a]
 
 
 def tracks_after(root: ET.Element, end: int, slack: int = SUPERCLOCK // 2) -> list[str]:
-    """Audio tracks with sound past `end`. MIDI positions are in beats, so they're not checked."""
-    late = []
-    for r in routes(root):
-        for reg in playlist(root, r) if is_track(r) and not is_muted(r) and has_regions(root, r) else []:
-            m = re.fullmatch(r"a(\d+)@a(\d+)", reg.get("length", ""))
-            if m and reg.get("muted") != "1" and int(m[1]) + int(m[2]) > end + slack:
-                late.append(r.get("name"))
-                break
-    return late
+    """Audio tracks with sound past `end`. MIDI regions often have an empty tail, so they don't count."""
+    return [r.get("name") for r in routes(root)
+            if is_track(r) and r.get("default-type") != "midi" and plays(root, r.get("name"), end + slack, 2**62)]
 
 
 def playlist(root: ET.Element, r: ET.Element) -> ET.Element | None:
@@ -149,7 +189,8 @@ def instruments(root: ET.Element) -> list[Instrument]:
 
 
 def guess_group(name: str) -> str | None:
-    words = re.sub(r"[_\W]+", " ", re.sub(r"(?<=[a-z])(?=[A-Z])", " ", name)).lower()
+    split = re.sub(r"(?<=[a-z])(?=[A-Z])|(?<=[A-Za-z])(?=\d)", " ", name)  # OHLeft, Guitar1
+    words = re.sub(r"[_\W]+", " ", split).lower()
     joined = name.lower()
     for group, pattern in GROUP_WORDS.items():
         if re.search(rf"\b(?:{pattern})\b", words) or re.fullmatch(pattern, joined):
