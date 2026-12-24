@@ -26,6 +26,8 @@ from .ardour.client import ArdourClient, ArdourError
 from .engine.grid import format_grid
 from .engine.render import missing_lanes, render_sections
 from .kits.loader import DEFAULT_KIT, KitMap, load_kit
+from .mixing.tools import INSTRUCTIONS as MIXING_INSTRUCTIONS
+from .mixing.tools import add_mixing_tools
 from .models import LANES, Grid, Note, SectionRequest, SongInfo, TimeSig
 from .patterns.library import PatternLibrary, parse_time_sig
 
@@ -35,9 +37,9 @@ DEFAULT_TRACK = "AI Drums"
 REGION_NAME = "AI drums"
 
 INSTRUCTIONS = """\
-Generates MIDI drum parts for the Ardour session that is open right now.
+Writes MIDI drum parts for the Ardour session that is open right now, and checks and improves its mix.
 
-Workflow:
+Drums:
 1. song_overview: tempo map, tracks, and suggested sections with what plays in each.
 2. Pick a groove per section with list_patterns / get_pattern (or just a style and
    let generate_drums choose). Sparse sections (one guitar, intro, outro) usually
@@ -183,7 +185,7 @@ def build_server(
             state["kit_note"] = f"Couldn't load the configured kit ({exc}); using {DEFAULT_KIT!r}."
             log.warning(state["kit_note"])
 
-    server = MCPServer("ardour-drums", instructions=INSTRUCTIONS)
+    server = MCPServer("ardour-drums", instructions=INSTRUCTIONS + MIXING_INSTRUCTIONS)
 
     @server.tool(structured_output=False)
     async def song_overview(include_density: bool = True) -> str:
@@ -280,6 +282,7 @@ def build_server(
             raise ToolError(str(exc)) from None
         return "\n".join(lines)
 
+    add_mixing_tools(server, make_client)
     return server
 
 
